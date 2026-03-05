@@ -1,0 +1,16 @@
+{
+  "workspace": {
+    "id": "9aa01437-e2f0-401f-87ee-41ac57647f53"
+  },
+  "entities": {
+    "environments": [],
+    "flows": [],
+    "globals": [],
+    "mocks": [],
+    "specs": [
+      "../QuizAppBE/target/classes/quiz-app.json",
+      "../QuizAppBE/src/main/resources/quiz-app.json"
+    ],
+    "collections": []
+  }
+}

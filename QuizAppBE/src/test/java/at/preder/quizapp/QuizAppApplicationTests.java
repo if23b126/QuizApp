@@ -1,10 +1,10 @@
-package com.example.quizappbackend;
+package at.preder.quizapp;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class QuizAppBackendApplicationTests {
+class QuizAppApplicationTests {
 
     @Test
     void contextLoads() {

@@ -1,0 +1,275 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Quiz App",
+    "description": "Endpoints for a gamified quiz application",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080"
+    }
+  ],
+  "tags": [
+    {
+      "name": "User",
+      "description": "User related Operations"
+    },
+    {
+      "name": "Game",
+      "description": "Game related Operations"
+    }
+  ],
+  "paths": {
+    "/user": {
+      "post": {
+        "operationId": "createNewUser",
+        "tags": ["User"],
+        "description": "create a new user",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/User"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User has been created",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "User has been created"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The sent body is not correct",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "The sent body is not correct"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key is missing",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "API Key is missing"
+                }
+              }
+            }
+          }
+        },
+        "security": [{
+          "api-key": []
+        }]
+      }
+    },
+    "/user/login": {
+      "post": {
+        "operationId": "loginUser",
+        "tags": ["User"],
+        "description": "login a new User",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/User"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User login successful",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "User login successful"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The sent body is not correct",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "The sent body is not correct"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The username/password combination does not match",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "The username/password combination does not match"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key is missing",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "API Key is missing"
+                }
+              }
+            }
+          }
+        },
+        "security": [{
+          "api-key": []
+        }]
+      }
+    },
+    "/game": {
+      "post": {
+        "operationId": "createNewQuiz",
+        "tags": ["Game"],
+        "description": "Create a new Quiz",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GameArray"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "New Quiz has been created",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "New Quiz has been created"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The sent body does not meet requirements",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "The sent body does not meet requirements"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User is not logged in",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "User is not logged in"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key is missing",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "API Key is missing"
+                }
+              }
+            }
+          }
+        },
+        "security": [{
+          "api-key": []
+        }]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "api-key": {
+        "type": "apiKey",
+        "name": "api-key",
+        "in": "header"
+      }
+    },
+    "schemas": {
+      "User": {
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "properties": {
+          "username": {
+            "type": "string",
+            "example": "christian"
+          },
+          "password": {
+            "type": "string",
+            "example": "SWYgeW91IHJlYWQgdGhpcyB5b3UganVzdCB3YW50ZWQgdG8ga25vdyBteSBwYXNzd29yZCwgam9rZXMgb24geW91"
+          }
+        }
+      },
+      "Game": {
+        "type": "object",
+        "required": [
+          "question",
+          "correctAnswer",
+          "wrongAnswer1",
+          "wrongAnswer2",
+          "wrongAnswer3"
+        ],
+        "properties": {
+          "question": {
+            "type": "string",
+            "example": "What is 1+1"
+          },
+          "correctAnswer": {
+            "type": "string",
+            "example": "2"
+          },
+          "wrongAnswer1": {
+            "type": "string",
+            "example": "1"
+          },
+          "wrongAnswer2": {
+            "type": "string",
+            "example": "3"
+          },
+          "wrongAnswer3": {
+            "type": "string",
+            "example": "11"
+          }
+        }
+      },
+      "GameArray": {
+        "type": "array",
+        "items":{
+          "$ref": "#/components/schemas/Game"
+        }
+      }
+    }
+  }
+}

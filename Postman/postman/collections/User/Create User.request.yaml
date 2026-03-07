@@ -1,11 +1,15 @@
 $kind: http-request
+name: Create User
 url: http://localhost:8080/user
 method: POST
 body:
   type: json
-  content: |-
+  content: >-
     {
         "username": "christian",
-        "password": "asdfg12345"
+        "password": "SWYgeW91IHJlYWQgdGhpcyB5b3UganVzdCB3YW50ZWQgdG8ga25vdyBteSBwYXNzd29yZCwgam9rZXMgb24geW91"
     }
+settings:
+  disableUrlEncoding: false
+  disabledSystemHeaders: []
 order: 1772735569733

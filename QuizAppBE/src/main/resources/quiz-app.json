@@ -27,6 +27,7 @@
         "tags": ["User"],
         "description": "create a new user",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -39,10 +40,9 @@
           "201": {
             "description": "User has been created",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string",
-                  "example": "User has been created"
+                  "$ref": "#/components/schemas/Response"
                 }
               }
             }
@@ -50,10 +50,9 @@
           "400": {
             "description": "The sent body is not correct",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string",
-                  "example": "The sent body is not correct"
+                  "$ref": "#/components/schemas/Response"
                 }
               }
             }
@@ -61,10 +60,9 @@
           "401": {
             "description": "API Key is missing",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string",
-                  "example": "API Key is missing"
+                  "$ref": "#/components/schemas/Response"
                 }
               }
             }
@@ -93,10 +91,9 @@
           "200": {
             "description": "User login successful",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string",
-                  "example": "User login successful"
+                  "$ref": "#/components/schemas/Response"
                 }
               }
             }
@@ -104,10 +101,9 @@
           "400": {
             "description": "The sent body is not correct",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string",
-                  "example": "The sent body is not correct"
+                  "$ref": "#/components/schemas/Response"
                 }
               }
             }
@@ -115,10 +111,9 @@
           "403": {
             "description": "The username/password combination does not match",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string",
-                  "example": "The username/password combination does not match"
+                  "$ref": "#/components/schemas/Response"
                 }
               }
             }
@@ -126,10 +121,9 @@
           "401": {
             "description": "API Key is missing",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string",
-                  "example": "API Key is missing"
+                  "$ref": "#/components/schemas/Response"
                 }
               }
             }
@@ -158,10 +152,9 @@
           "200": {
             "description": "New Quiz has been created",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string",
-                  "example": "New Quiz has been created"
+                  "$ref": "#/components/schemas/Response"
                 }
               }
             }
@@ -169,10 +162,9 @@
           "400": {
             "description": "The sent body does not meet requirements",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string",
-                  "example": "The sent body does not meet requirements"
+                  "$ref": "#/components/schemas/Response"
                 }
               }
             }
@@ -180,10 +172,9 @@
           "403": {
             "description": "User is not logged in",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string",
-                  "example": "User is not logged in"
+                  "$ref": "#/components/schemas/Response"
                 }
               }
             }
@@ -191,10 +182,9 @@
           "401": {
             "description": "API Key is missing",
             "content": {
-              "text/plain": {
+              "application/json": {
                 "schema": {
-                  "type": "string",
-                  "example": "API Key is missing"
+                  "$ref": "#/components/schemas/Response"
                 }
               }
             }
@@ -222,13 +212,27 @@
           "password"
         ],
         "properties": {
+          "userID": {
+            "type": "string",
+            "format": "uuid"
+          },
           "username": {
+            "nullable": false,
             "type": "string",
             "example": "christian"
           },
           "password": {
+            "nullable": false,
             "type": "string",
             "example": "SWYgeW91IHJlYWQgdGhpcyB5b3UganVzdCB3YW50ZWQgdG8ga25vdyBteSBwYXNzd29yZCwgam9rZXMgb24geW91"
+          },
+          "dateCreated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dateEdited": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -243,22 +247,27 @@
         ],
         "properties": {
           "question": {
+            "nullable": false,
             "type": "string",
             "example": "What is 1+1"
           },
           "correctAnswer": {
+            "nullable": false,
             "type": "string",
             "example": "2"
           },
           "wrongAnswer1": {
+            "nullable": false,
             "type": "string",
             "example": "1"
           },
           "wrongAnswer2": {
+            "nullable": false,
             "type": "string",
             "example": "3"
           },
           "wrongAnswer3": {
+            "nullable": false,
             "type": "string",
             "example": "11"
           }
@@ -268,6 +277,25 @@
         "type": "array",
         "items":{
           "$ref": "#/components/schemas/Game"
+        }
+      },
+      "Response": {
+        "type": "object",
+        "required": [
+          "status",
+          "message"
+        ],
+        "properties": {
+          "status": {
+            "nullable": false,
+            "type": "integer",
+            "example": 200
+          },
+          "message": {
+            "nullable": false,
+            "type": "string",
+            "example": "Example Response"
+          }
         }
       }
     }

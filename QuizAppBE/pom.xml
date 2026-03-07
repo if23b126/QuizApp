@@ -75,6 +75,25 @@
                 </exclusion>
             </exclusions>
         </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+            <version>2.21.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.42</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -97,14 +116,17 @@
                             <generatorName>spring</generatorName>
                             <modelNameSuffix>Dto</modelNameSuffix>
                             <configOptions>
-                                <basePackage>${groupId}</basePackage>
-                                <apiPackage>${groupId}.quizapp.api</apiPackage>
-                                <modelPackage>${groupId}.quizapp.model</modelPackage>
+                                <basePackage>${project.groupId}</basePackage>
+                                <apiPackage>${project.groupId}.quizapp.api</apiPackage>
+                                <modelPackage>${project.groupId}.quizapp.model</modelPackage>
                                 <dateLibrary>java8</dateLibrary>
                                 <interfaceOnly>true</interfaceOnly>
                                 <skipDefaultInterface>true</skipDefaultInterface>
                                 <useTags>true</useTags>
                                 <useSpringBoot3>true</useSpringBoot3>
+                                <useBeanValidation>true</useBeanValidation>
+                                <!--suppress UnresolvedMavenProperty -->
+                                <additionalModelTypeAnnotations>@lombok.Data; @lombok.Builder; @lombok.NoArgsConstructor; @lombok.AllArgsConstructor</additionalModelTypeAnnotations>
                             </configOptions>
                         </configuration>
                     </execution>

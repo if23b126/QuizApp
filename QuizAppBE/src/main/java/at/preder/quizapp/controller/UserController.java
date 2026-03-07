@@ -1,21 +1,31 @@
 package at.preder.quizapp.controller;
 
 import at.preder.quizapp.api.UserApi;
+import at.preder.quizapp.model.ResponseDto;
 import at.preder.quizapp.model.UserDto;
-import org.jspecify.annotations.Nullable;
+import at.preder.quizapp.service.UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@RequiredArgsConstructor
 public class UserController implements UserApi {
+
+    private final UserService userService;
+
     @Override
-    public ResponseEntity<String> createNewUser(@Nullable UserDto userDto) {
-        return new ResponseEntity<>("User has been created", HttpStatus.CREATED);
+    public ResponseEntity<ResponseDto> createNewUser(UserDto user) {
+        ResponseDto response;
+        response = userService.createNewUser(user);
+        return new ResponseEntity<>(response, HttpStatus.valueOf(response.getStatus()));
     }
 
     @Override
-    public ResponseEntity<String> loginUser(@Nullable UserDto userDto) {
-        return null;
+    public ResponseEntity<ResponseDto> loginUser(UserDto user) {
+        ResponseDto response;
+        response = userService.loginUser(user);
+        return new ResponseEntity<>(response, HttpStatus.valueOf(response.getStatus()));
     }
 }

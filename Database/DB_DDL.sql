@@ -12,8 +12,7 @@ CREATE TABLE IF NOT EXISTS quizapp.Answer (
 
 CREATE TABLE IF NOT EXISTS quizapp.Question (
     questionID UUID,
-    answerID UUID,
-    question VARCHAR(255),
+    questionText VARCHAR(255),
     dateCreated TIMESTAMP,
     dateEdited TIMESTAMP,
     PRIMARY KEY (questionID)
@@ -33,6 +32,7 @@ CREATE TABLE IF NOT EXISTS quizapp.Game (
     gameID UUID,
     gameQuestionID UUID,
     userID UUID,
+    isPublic BOOLEAN,
     dateCreated TIMESTAMP,
     dateEdited TIMESTAMP,
     PRIMARY KEY (gameID)
@@ -48,8 +48,6 @@ CREATE TABLE IF NOT EXISTS quizapp.User (
 );
 
 ALTER TABLE ONLY quizapp.Answer ADD CONSTRAINT fk_questionID FOREIGN KEY (questionID) REFERENCES quizapp.Question(questionID);
-
-ALTER TABLE ONLY quizapp.Question ADD CONSTRAINT fk_answerID FOREIGN KEY (answerID) REFERENCES quizapp.Answer(answerID);
 
 ALTER TABLE ONLY quizapp.GameQuestion ADD CONSTRAINT fk_gameID FOREIGN KEY (gameID) REFERENCES quizapp.Game(gameID);
 ALTER TABLE ONLY quizapp.GameQuestion ADD CONSTRAINT fk_questionID FOREIGN KEY (questionID) REFERENCES quizapp.Question(questionID);

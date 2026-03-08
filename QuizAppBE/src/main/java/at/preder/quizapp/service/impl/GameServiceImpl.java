@@ -1,0 +1,141 @@
+package at.preder.quizapp.service.impl;
+
+import java.util.*;
+import at.preder.quizapp.model.*;
+import at.preder.quizapp.persistence.entities.AnswerEntity;
+import at.preder.quizapp.persistence.entities.GameEntity;
+import at.preder.quizapp.persistence.entities.GameQuestionEntity;
+import at.preder.quizapp.persistence.entities.QuestionEntity;
+import at.preder.quizapp.persistence.repositories.AnswerRepository;
+import at.preder.quizapp.persistence.repositories.GameQuestionRepository;
+import at.preder.quizapp.persistence.repositories.GameRepository;
+import at.preder.quizapp.persistence.repositories.QuestionRepository;
+import at.preder.quizapp.service.GameService;
+import at.preder.quizapp.service.mapper.AnswerMapper;
+import at.preder.quizapp.service.mapper.GameMapper;
+import at.preder.quizapp.service.mapper.GameQuestionMapper;
+import at.preder.quizapp.service.mapper.QuestionMapper;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import java.time.OffsetDateTime;
+
+@Service
+@Slf4j
+@RequiredArgsConstructor
+public class GameServiceImpl implements GameService {
+
+    private final AnswerRepository answerRepository;
+    private final GameQuestionRepository gameQuestionRepository;
+    private final GameRepository gameRepository;
+    private final QuestionRepository questionRepository;
+
+    private final GameMapper gameMapper;
+    private final GameQuestionMapper gameQuestionMapper;
+    private final QuestionMapper questionMapper;
+    private final AnswerMapper answerMapper;
+
+    @Override
+    public List<GameRequestBodyDto> getQuizzes(UUID uid) {
+        List<GameRequestBodyDto> response = new ArrayList<>();
+
+        List<GameDto> games = gameMapper.toDto(gameRepository.getAllGamesForUser(uid));
+
+        for (GameDto game: games) {
+            GameQuestionDto gameQuestion = gameQuestionMapper.toDto(gameQuestionRepository.getQuestionForGameID(game.getGameID()));
+
+            QuestionDto question = questionMapper.toDto(Objects.requireNonNull(questionRepository.findById(gameQuestion.getQuestionID()).orElse(null)));
+            if (question == null){
+                return new ArrayList<>();
+            }
+
+            List<AnswerDto> answers = answerMapper.toDto(answerRepository.findByQuestionID(question.getQuestionID()));
+
+            AnswerDto correctAnswer = null;
+            List<AnswerDto> wrongAnswers = new ArrayList<>();
+
+            for (AnswerDto answer: answers) {
+                if (answer.isCorrect()){
+                    correctAnswer = answer;
+                } else {
+                    wrongAnswers.add(answer);
+                }
+            }
+
+            response.add(GameRequestBodyDto.builder()
+                    .question(question.getQuestionText())
+                    .correctAnswer(correctAnswer)
+                    .wrongAnswer1(wrongAnswers.get(0))
+                    .wrongAnswer2(wrongAnswers.get(1))
+                    .wrongAnswer3(wrongAnswers.get(2))
+                    .build());
+        }
+
+        return response;
+    }
+
+    @Override
+    public ResponseDto createQuiz(List<GameRequestBodyDto> games) {
+        GameEntity game = GameEntity.builder()
+                .userID(UUID.fromString("1aa39b2f-fb0d-488a-af40-cd752c98bd21"))
+                .dateCreated(OffsetDateTime.now())
+                .dateEdited(OffsetDateTime.now())
+                .build();
+        game = gameRepository.save(game);
+
+        int counter = 0;
+        for (GameRequestBodyDto requestBody : games) {
+            GameQuestionEntity gameQuestion = GameQuestionEntity.builder()
+                    .gameID(game.getGameID())
+                    .orderIndex(counter++)
+                    .dateCreated(OffsetDateTime.now())
+                    .dateEdited(OffsetDateTime.now())
+                    .build();
+            gameQuestion = gameQuestionRepository.save(gameQuestion);
+
+            game.setGameQuestionID(gameQuestion.getGameQuestionID());
+            game.setPublic(requestBody.isPublic());
+            game = gameRepository.save(game);
+
+            QuestionEntity question = QuestionEntity.builder()
+                    .questionText(requestBody.getQuestion())
+                    .dateCreated(OffsetDateTime.now())
+                    .dateEdited(OffsetDateTime.now())
+                    .build();
+            question = questionRepository.save(question);
+
+            gameQuestion.setQuestionID(question.getQuestionID());
+            gameQuestionRepository.save(gameQuestion);
+
+            AnswerEntity correctAnswer = answerMapper.toEntity(requestBody.getCorrectAnswer());
+            correctAnswer.setQuestionID(question.getQuestionID());
+            correctAnswer.setDateCreated(OffsetDateTime.now());
+            correctAnswer.setDateEdited(OffsetDateTime.now());
+            answerRepository.save(correctAnswer);
+
+            AnswerEntity wrongAnswer1 = answerMapper.toEntity(requestBody.getWrongAnswer1());
+            wrongAnswer1.setQuestionID(question.getQuestionID());
+            wrongAnswer1.setDateCreated(OffsetDateTime.now());
+            wrongAnswer1.setDateEdited(OffsetDateTime.now());
+            answerRepository.save(wrongAnswer1);
+
+            AnswerEntity wrongAnswer2 = answerMapper.toEntity(requestBody.getWrongAnswer2());
+            wrongAnswer2.setQuestionID(question.getQuestionID());
+            wrongAnswer2.setDateCreated(OffsetDateTime.now());
+            wrongAnswer2.setDateEdited(OffsetDateTime.now());
+            answerRepository.save(wrongAnswer2);
+
+            AnswerEntity wrongAnswer3 = answerMapper.toEntity(requestBody.getWrongAnswer3());
+            wrongAnswer3.setQuestionID(question.getQuestionID());
+            wrongAnswer3.setDateCreated(OffsetDateTime.now());
+            wrongAnswer3.setDateEdited(OffsetDateTime.now());
+            answerRepository.save(wrongAnswer3);
+        }
+
+
+        return ResponseDto.builder()
+                .status(200)
+                .message("Quiz created successful")
+                .build();
+    }
+}

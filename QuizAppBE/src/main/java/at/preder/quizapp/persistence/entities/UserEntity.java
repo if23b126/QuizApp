@@ -1,4 +1,4 @@
-package at.preder.quizapp.persistence;
+package at.preder.quizapp.persistence.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -12,7 +12,6 @@ import java.util.UUID;
 @Data
 @Builder
 @Table(name = "user", schema = "quizapp")
-
 public class UserEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

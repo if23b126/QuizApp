@@ -1,6 +1,6 @@
 package at.preder.quizapp.service.mapper;
 
-import at.preder.quizapp.persistence.UserEntity;
+import at.preder.quizapp.persistence.entities.UserEntity;
 import at.preder.quizapp.model.UserDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

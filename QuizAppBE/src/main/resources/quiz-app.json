@@ -79,6 +79,7 @@
         "tags": ["User"],
         "description": "login a new User",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -134,16 +135,65 @@
         }]
       }
     },
+    "/game/{userid}": {
+      "get" : {
+        "operationId": "getGames",
+        "tags": ["Game"],
+        "description": "Get public games and games belonging to the user",
+        "parameters": [{
+          "required": true,
+          "name": "userid",
+          "in": "path",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }],
+        "responses": {
+          "200": {
+            "description": "A list of all available games",
+            "content": {
+              "application/json":{
+                "schema": {
+                  "$ref": "#/components/schemas/GameRequestBodyArray"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Cannot find UserID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key is missing",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/game": {
       "post": {
         "operationId": "createNewQuiz",
         "tags": ["Game"],
         "description": "Create a new Quiz",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/GameArray"
+                "$ref": "#/components/schemas/GameRequestBodyArray"
               }
             }
           }
@@ -238,8 +288,121 @@
       },
       "Game": {
         "type": "object",
+        "properties": {
+          "gameID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gameQuestionID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "isPublic": {
+            "type": "boolean"
+          },
+          "dateCreated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dateEdited": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "GameQuestion": {
+        "type": "object",
+        "properties": {
+          "gameQuestionID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "gameID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "questionID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orderIndex": {
+            "type": "integer"
+          },
+          "dateCreated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dateEdited": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Answer": {
+        "type": "object",
+        "required": [
+          "answer",
+          "isCorrect"
+        ],
+        "properties": {
+          "answerID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "questionID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "answer": {
+            "nullable": false,
+            "type": "string",
+            "example": "2",
+            "x-field-extra-annotation": "@NotEmpty"
+          },
+          "isCorrect": {
+            "nullable": false,
+            "type": "boolean",
+            "example": true
+          },
+          "dateCreated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dateEdited": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Question": {
+        "type": "object",
+        "properties": {
+          "questionID": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "questionText": {
+            "type": "string"
+          },
+          "dateCreated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dateEdited": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "GameRequestBody": {
+        "type": "object",
         "required": [
           "question",
+          "isPublic",
           "correctAnswer",
           "wrongAnswer1",
           "wrongAnswer2",
@@ -249,34 +412,29 @@
           "question": {
             "nullable": false,
             "type": "string",
-            "example": "What is 1+1"
+            "x-field-extra-annotation": "@NotEmpty"
+          },
+          "isPublic": {
+            "type": "boolean"
           },
           "correctAnswer": {
-            "nullable": false,
-            "type": "string",
-            "example": "2"
+            "$ref": "#/components/schemas/Answer"
           },
           "wrongAnswer1": {
-            "nullable": false,
-            "type": "string",
-            "example": "1"
+            "$ref": "#/components/schemas/Answer"
           },
           "wrongAnswer2": {
-            "nullable": false,
-            "type": "string",
-            "example": "3"
+            "$ref": "#/components/schemas/Answer"
           },
           "wrongAnswer3": {
-            "nullable": false,
-            "type": "string",
-            "example": "11"
+            "$ref": "#/components/schemas/Answer"
           }
         }
       },
-      "GameArray": {
+      "GameRequestBodyArray": {
         "type": "array",
         "items":{
-          "$ref": "#/components/schemas/Game"
+          "$ref": "#/components/schemas/GameRequestBody"
         }
       },
       "Response": {

@@ -1,0 +1,53 @@
+import java.io.Serializable;
+import lombok.*;
+import com.fasterxml.jackson.annotation.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+{{#description}}
+    /**
+    * {{description}}
+    */
+{{/description}}
+@Schema(name = "{{classname}}", description = "{{description}}")
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class {{classname}} implements Serializable {
+
+private static final long serialVersionUID = 1L;
+
+{{#vars}}
+    {{#description}}
+        /**
+        * {{description}}
+        */
+    {{/description}}
+    @Schema(description = "{{description}}", example = "{{example}}")
+    {{#required}}
+    @NotNull
+    {{/required}}
+    {{#isModel}}
+    @Valid
+    {{/isModel}}
+    {{#isContainer}}
+        {{#items.isModel}}
+    @Valid
+        {{/items.isModel}}
+    {{/isContainer}}
+    {{#vendorExtensions.x-field-extra-annotation}}
+    {{#.}}
+    {{{.}}}
+    {{/.}}
+    {{/vendorExtensions.x-field-extra-annotation}}
+    @JsonProperty("{{baseName}}")
+    {{#isBoolean}}
+        private boolean {{name}};
+    {{/isBoolean}}
+    {{^isBoolean}}
+        private {{datatype}} {{name}};
+    {{/isBoolean}}
+
+{{/vars}}
+
+}

@@ -1,0 +1,30 @@
+$kind: http-request
+name: Create Game
+url: http://localhost:8080/game
+method: POST
+body:
+  type: json
+  content: |-
+    [
+      {
+        "question": "What is 1+1",
+        "isPublic": true,
+        "correctAnswer": {
+          "answer": "2",
+          "isCorrect": true
+        },
+        "wrongAnswer1": {
+          "answer": "1",
+          "isCorrect": false
+        },
+        "wrongAnswer2": {
+          "answer": "3",
+          "isCorrect": false
+        },
+        "wrongAnswer3": {
+          "answer": "11",
+          "isCorrect": false
+        }
+      }
+    ]
+order: 1772920925000

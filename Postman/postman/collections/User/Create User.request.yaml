@@ -4,10 +4,10 @@ url: http://localhost:8080/user
 method: POST
 body:
   type: json
-  content: >-
+  content: |-
     {
-        "username": "christian",
-        "password": "SWYgeW91IHJlYWQgdGhpcyB5b3UganVzdCB3YW50ZWQgdG8ga25vdyBteSBwYXNzd29yZCwgam9rZXMgb24geW91"
+        "username": "chreder",
+        "password": "asdfg12345"
     }
 settings:
   disableUrlEncoding: false

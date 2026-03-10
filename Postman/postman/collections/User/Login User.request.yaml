@@ -1,0 +1,12 @@
+$kind: http-request
+name: Login User
+url: http://localhost:8080/user/login
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "username": "chreder",
+        "password": "asdfg12345"
+    }
+order: 2754079462123883

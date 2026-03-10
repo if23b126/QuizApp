@@ -1,16 +1,21 @@
 package at.preder.quizapp.service.impl;
 
+import at.preder.quizapp.model.JwtResponseDto;
 import at.preder.quizapp.persistence.entities.UserEntity;
 import at.preder.quizapp.persistence.repositories.UserRepository;
 import at.preder.quizapp.service.UserService;
 import at.preder.quizapp.model.ResponseDto;
 import at.preder.quizapp.model.UserDto;
 import at.preder.quizapp.service.mapper.UserMapper;
+import at.preder.quizapp.utils.JwtTokenProvider;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @Slf4j
@@ -21,6 +26,12 @@ public class UserServiceImpl implements UserService {
 
     private final UserMapper userMapper;
 
+    private final AuthenticationManager authenticationManager;
+
+    private final PasswordEncoder passwordEncoder;
+
+    private final JwtTokenProvider jwtTokenProvider;
+
 
     @Override
     public ResponseDto createNewUser(UserDto user) {
@@ -30,7 +41,10 @@ public class UserServiceImpl implements UserService {
                     .message("Username already exists")
                     .build();
         }
-        userRepository.save(userMapper.toEntity(user));
+
+        UserEntity userEntity = userMapper.toEntity(user);
+        userEntity.setPassword(passwordEncoder.encode(user.getPassword()));
+        userRepository.save(userEntity);
         return ResponseDto.builder()
                 .status(200)
                 .message("User created successful")
@@ -38,12 +52,18 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public ResponseDto loginUser(UserDto user) {
-        return null;
+    public JwtResponseDto loginUser(UserDto user) {
+        Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
+                user.getUsername(),
+                user.getPassword()
+        ));
+
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        return JwtResponseDto.builder().accessToken(jwtTokenProvider.generateToken(authentication)).tokenType("Bearer").build();
     }
 
     private boolean userNameExists(String username) {
-        List<UserEntity> existingUsers = userRepository.findByUsername(username);
-        return !existingUsers.isEmpty();
+        return userRepository.findByUsername(username).isPresent();
     }
 }

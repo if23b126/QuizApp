@@ -1,6 +1,7 @@
 package at.preder.quizapp.controller;
 
 import at.preder.quizapp.api.UserApi;
+import at.preder.quizapp.model.JwtResponseDto;
 import at.preder.quizapp.model.ResponseDto;
 import at.preder.quizapp.model.UserDto;
 import at.preder.quizapp.service.UserService;
@@ -23,9 +24,9 @@ public class UserController implements UserApi {
     }
 
     @Override
-    public ResponseEntity<ResponseDto> loginUser(UserDto user) {
-        ResponseDto response;
+    public ResponseEntity<JwtResponseDto> loginUser(UserDto user) {
+        JwtResponseDto response;
         response = userService.loginUser(user);
-        return new ResponseEntity<>(response, HttpStatus.valueOf(response.getStatus()));
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }

@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8080/game/36522547-1904-4ed6-9545-f08437d030c7
+method: GET
+headers:
+  Authorization: Bearer
+    eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJjaHJlZGVyIiwiaWF0IjoxNzczMTc4MTA2LCJleHAiOjE3NzM3ODI5MDZ9.hfkJ3tTWBtNmxZxM2bhgtQFbow7ko48BSS2NHdE8OTwLGZbXGkchKVnN_Qp3jBE5
+order: 1866842971842490

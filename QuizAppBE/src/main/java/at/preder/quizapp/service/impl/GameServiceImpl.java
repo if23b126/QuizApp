@@ -6,11 +6,9 @@ import at.preder.quizapp.persistence.entities.AnswerEntity;
 import at.preder.quizapp.persistence.entities.GameEntity;
 import at.preder.quizapp.persistence.entities.GameQuestionEntity;
 import at.preder.quizapp.persistence.entities.QuestionEntity;
-import at.preder.quizapp.persistence.repositories.AnswerRepository;
-import at.preder.quizapp.persistence.repositories.GameQuestionRepository;
-import at.preder.quizapp.persistence.repositories.GameRepository;
-import at.preder.quizapp.persistence.repositories.QuestionRepository;
+import at.preder.quizapp.persistence.repositories.*;
 import at.preder.quizapp.service.GameService;
+import at.preder.quizapp.service.UserService;
 import at.preder.quizapp.service.mapper.AnswerMapper;
 import at.preder.quizapp.service.mapper.GameMapper;
 import at.preder.quizapp.service.mapper.GameQuestionMapper;
@@ -34,6 +32,8 @@ public class GameServiceImpl implements GameService {
     private final GameQuestionMapper gameQuestionMapper;
     private final QuestionMapper questionMapper;
     private final AnswerMapper answerMapper;
+
+    private final UserService userService;
 
     @Override
     public List<GameRequestBodyDto> getQuizzes(UUID uid) {
@@ -75,9 +75,16 @@ public class GameServiceImpl implements GameService {
     }
 
     @Override
-    public ResponseDto createQuiz(List<GameRequestBodyDto> games) {
+    public ResponseDto createQuiz(List<GameRequestBodyDto> games, String username) {
+        if (!userService.userNameExists(username)) {
+            return ResponseDto.builder()
+                    .status(404)
+                    .message("Username not found")
+                    .build();
+        }
+
         GameEntity game = GameEntity.builder()
-                .userID(UUID.fromString("1aa39b2f-fb0d-488a-af40-cd752c98bd21"))
+                .userID(userService.getUserIdFromUsername(username))
                 .dateCreated(OffsetDateTime.now())
                 .dateEdited(OffsetDateTime.now())
                 .build();

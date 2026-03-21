@@ -17,6 +17,10 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.OffsetDateTime;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
+
 @Service
 @Slf4j
 @RequiredArgsConstructor
@@ -42,6 +46,9 @@ public class UserServiceImpl implements UserService {
                     .build();
         }
 
+        user.setDateCreated(OffsetDateTime.now());
+        user.setDateEdited(OffsetDateTime.now());
+
         UserEntity userEntity = userMapper.toEntity(user);
         userEntity.setPassword(passwordEncoder.encode(user.getPassword()));
         userRepository.save(userEntity);
@@ -63,7 +70,15 @@ public class UserServiceImpl implements UserService {
         return JwtResponseDto.builder().accessToken(jwtTokenProvider.generateToken(authentication)).tokenType("Bearer").build();
     }
 
-    private boolean userNameExists(String username) {
+    @Override
+    public boolean userNameExists(String username) {
         return userRepository.findByUsername(username).isPresent();
+    }
+    
+    @Override
+    public UUID getUserIdFromUsername(String username) {
+        AtomicReference<UUID> response = new AtomicReference<>();
+        userRepository.findByUsername(username).ifPresent(user -> response.set(user.getUserID()));
+        return response.get();
     }
 }

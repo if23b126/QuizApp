@@ -9,5 +9,5 @@ import java.util.UUID;
 public interface GameService {
     List<GameRequestBodyDto> getQuizzes(UUID uid);
 
-    ResponseDto createQuiz(List<GameRequestBodyDto> games);
+    ResponseDto createQuiz(List<GameRequestBodyDto> games, String username);
 }

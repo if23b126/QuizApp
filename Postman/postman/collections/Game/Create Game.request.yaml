@@ -27,4 +27,8 @@ body:
         }
       }
     ]
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
 order: 1772920925000

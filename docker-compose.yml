@@ -1,22 +1,24 @@
 services:
   postgresql:
-    container_name: postgresql
-    image: dhi.io/postgres:18-alpine3.22
+    container_name: quizapp_database
+    image: postgres:18.3-trixie
     ports:
       - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./Database/DB_DDL.sql:/docker-entrypoint-initdb.d/init.sql
+      - postgres_data:/var/lib/postgresql
+      - ./Database/DB_DDL.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
     environment:
       - POSTGRES_DB=postgres
       - POSTGRES_USER=${POSTGRES_USERNAME}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-quiz_app_usr} -d ${POSTGRES_DB:-postgres}" ]
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USERNAME} -d postgres" ]
       interval: 5s
       timeout: 5s
       retries: 10
       start_period: 80s
+    #restart:
+     # unless-stopped
 volumes:
   postgres_data:
     driver: local

@@ -1,0 +1,9 @@
+<div class="topbar-inner">
+  <a routerLink="/home" class="brand" (click)="collapseMenu()">{{ title }}</a>
+  <div class="topbar-actions">
+    <button type="button" class="join-quiz">Join a Quiz</button>
+    <button type="button" class="sidebar-toggle" (click)="toggleMenu()">
+      <img ngSrc="assets/svg/menu.svg" alt="Menu" height="16" width="16">
+    </button>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .letter {
+        font-family: 'Arial', sans-serif;
+        font-weight: bold;
+        font-size: 160px;
+        fill: none;
+        stroke-width: 8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .q { stroke: #c5e26d; }   /* main green */
+      .a { stroke: #000000; }   /* black */
+    </style>
+  </defs>
+
+  <!-- Twirled Q -->
+  <path class="letter q"
+        d="M150,50
+           a70,70 0 1,1 -1,0
+           m40,40
+           q30,30 10,60" />
+
+  <!-- Twirled A overlapping -->
+  <path class="letter a"
+        d="M100,220
+           L150,80
+           L200,220
+           M120,170
+           Q150,140 180,170" />
+</svg>

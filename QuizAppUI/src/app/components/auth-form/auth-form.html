@@ -1,0 +1,53 @@
+<div class="auth-card">
+  <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="username">Username</label>
+      <input
+        id="username"
+        name="username"
+        type="text"
+        autocomplete="username"
+        formControlName="username"
+      />
+      @if (hasError('username', 'required')) {
+        <small class="error-text">Username is required.</small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="password-field">
+        <input
+          id="password"
+          name="password"
+          [type]="showPassword ? 'text' : 'password'"
+          autocomplete="current-password"
+          formControlName="password"
+        />
+        <button type="button" class="show-btn" (click)="togglePassword()">
+          {{ showPassword ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+
+      @if (hasError('password', 'required')) {
+        <small class="error-text">Password is required.</small>
+      }
+      @if (hasError('password', 'pattern')) {
+        <small class="error-text">
+          {{ passwordRequirements }}
+        </small>
+      }
+    </div>
+
+    <div class="actions">
+      <button type="button" class="cancel-btn" (click)="cancel()">Cancel</button>
+      <button type="submit" class="submit-btn">{{ submitLabel }}</button>
+    </div>
+  </form>
+</div>
+
+@if (submittedAttempt && form.invalid) {
+  <alert type="danger">
+    <strong>Error</strong> {{ errorMessage }}
+  </alert>
+}

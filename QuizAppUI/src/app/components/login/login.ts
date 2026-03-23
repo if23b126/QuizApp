@@ -1,27 +1,38 @@
 import {Component} from '@angular/core';
-import {AuthForm, AuthFormValue} from '../auth-form/auth-form';
 import {Router} from '@angular/router';
+import {QuizAppService} from '../../services/quiz-app-service';
+import {User} from '../../models/user';
+import {AuthForm} from '../auth-form/auth-form';
 
 @Component({
   selector: 'app-login',
-  imports: [
-    AuthForm
-  ],
   templateUrl: './login.html',
   styleUrl: './login.css',
+  imports: [
+    AuthForm
+  ]
 })
 export class Login {
-  protected readonly title = 'Login';
-
-  constructor(private readonly router: Router) { }
-
-  protected onLogin($event: AuthFormValue): void {
-    this.router.navigate(['/home'], {
-      state: {loginSuccess: true}
-    });
-
-    console.log($event);
+  constructor(
+    private readonly router: Router,
+    private readonly quizAppService: QuizAppService
+  ) {
   }
 
-  protected onCancel(): void {}
+  protected onLogin(user: User): void {
+    this.quizAppService.login(user).subscribe({
+      next: (res) => {
+        localStorage.setItem('token', res.accessToken);
+        this.router.navigate(['/home'], {
+          state: {loginSuccess: true},
+        });
+      },
+      error: (err) => {
+        console.error(err);
+      }
+    });
+  }
+
+  protected onCancel(): void {
+  }
 }

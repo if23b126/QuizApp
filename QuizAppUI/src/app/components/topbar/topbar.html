@@ -1,7 +1,12 @@
 <div class="topbar-inner">
   <a routerLink="/home" class="brand" (click)="collapseMenu()">{{ title }}</a>
   <div class="topbar-actions">
-    <button type="button" class="join-quiz">Join a Quiz</button>
+    <button type="button" class="default-btn">Join a Quiz</button>
+    @if (localStorage.getItem('token') !== null) {
+      <button type="button" class="default-btn" (click)="logout()">
+        <img ngSrc="assets/svg/logout.svg" alt="Logout" height="16" width="16">
+      </button>
+    }
     <button type="button" class="sidebar-toggle" (click)="toggleMenu()">
       <img ngSrc="assets/svg/menu.svg" alt="Menu" height="16" width="16">
     </button>

@@ -35,19 +35,20 @@ public class SpringSecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http) {
 
         http.csrf(AbstractHttpConfigurer::disable)
-                .authorizeHttpRequests(authorize -> {
-                    authorize.requestMatchers("/user/**").permitAll();
-                    authorize.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll();
-                    authorize.anyRequest().authenticated();
-                }).httpBasic(Customizer.withDefaults());
+            .cors(Customizer.withDefaults())
+            .authorizeHttpRequests(authorize -> {
+                authorize.requestMatchers("/user/**").permitAll();
+                authorize.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll();
+                authorize.anyRequest().authenticated();
+            }).httpBasic(Customizer.withDefaults());
 
-        http.exceptionHandling(exception -> exception
-                .authenticationEntryPoint(authenticationEntryPoint));
+    http.exceptionHandling(exception -> exception
+            .authenticationEntryPoint(authenticationEntryPoint));
 
-        http.addFilterBefore(authenticationFilter, UsernamePasswordAuthenticationFilter.class);
+    http.addFilterBefore(authenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
-        return http.build();
-    }
+    return http.build();
+}
 
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) {

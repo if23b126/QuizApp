@@ -25,4 +25,11 @@ export class Topbar {
   protected collapseMenu(): void {
     this.collapseMenuChange.emit();
   }
+
+  protected logout(): void {
+    localStorage.removeItem('token');
+    this.collapseMenu();
+  }
+
+  protected readonly localStorage = localStorage;
 }

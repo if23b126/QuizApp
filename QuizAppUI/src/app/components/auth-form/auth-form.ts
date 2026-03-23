@@ -2,11 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import {AlertComponent} from 'ngx-bootstrap/alert';
-
-export interface AuthFormValue {
-  username: string;
-  password: string;
-}
+import {User} from '../../models/user';
+import {UserPipe} from '../../pipes/user-pipe-pipe';
 
 export type AuthFormMode = 'login' | 'signup';
 
@@ -18,6 +15,7 @@ export type AuthFormMode = 'login' | 'signup';
   styleUrl: './auth-form.css',
 })
 export class AuthForm {
+  private readonly userPipe = new UserPipe();
   private readonly fb = inject(FormBuilder);
 
   protected errorMessage = '';
@@ -26,7 +24,7 @@ export class AuthForm {
   private readonly passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$/;
 
   @Input() mode: AuthFormMode = 'login';
-  @Output() submitted = new EventEmitter<AuthFormValue>();
+  @Output() submitted = new EventEmitter<User>();
   @Output() cancelled = new EventEmitter<void>();
 
   showPassword = false;
@@ -52,7 +50,7 @@ export class AuthForm {
       return;
     }
 
-    this.submitted.emit(this.form.getRawValue());
+    this.submitted.emit(this.userPipe.transform(this.form.getRawValue()));
   }
 
   hasError(controlName: 'username' | 'password', errorName: string): boolean {

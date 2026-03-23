@@ -18,4 +18,6 @@ export class Sidebar {
   protected toggleMenu(): void {
     this.isMenuCollapsedChange.emit();
   }
+
+  protected readonly localStorage = localStorage;
 }

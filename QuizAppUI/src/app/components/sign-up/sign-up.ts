@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
-import {AuthForm, AuthFormValue} from "../auth-form/auth-form";
+import {AuthForm} from "../auth-form/auth-form";
 import {Router} from '@angular/router';
+import {User} from '../../models/user';
 
 @Component({
   selector: 'app-sign-up',
@@ -11,11 +12,10 @@ import {Router} from '@angular/router';
   styleUrl: './sign-up.css',
 })
 export class SignUp {
-  protected readonly title = 'Sign Up';
 
   constructor(private readonly router: Router) { }
 
-  protected onSignUp($event: AuthFormValue): void {
+  protected onSignUp($event: User): void {
     this.router.navigate(['/home'], {
       state: { signUpSuccess: true }
     });

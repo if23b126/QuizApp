@@ -4,3 +4,8 @@
   (submitted)="onSignUp($event)"
   (cancelled)="onCancel()"
 ></app-auth-form>
+@if (signUpError) {
+  <alert [dismissible]="true" type="danger">
+    <strong>Error!</strong> {{ errorMessage }}
+  </alert>
+}

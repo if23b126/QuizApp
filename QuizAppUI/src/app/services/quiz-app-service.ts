@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { User } from '../models/user';
 import { JwtResponse } from '../models/jwtResponse';
 import { AppConfigService } from './app-config-service';
+import {Response} from '../models/response';
 
 @Injectable({
   providedIn: 'root',
@@ -14,5 +15,9 @@ export class QuizAppService {
 
   public login(user: User): Observable<JwtResponse> {
     return this.http.post<JwtResponse>(`${this.config.apiUrl}/user/login`, user);
+  }
+
+  public signUp(user: User): Observable<Response> {
+    return this.http.post<Response>(`${this.config.apiUrl}/user`, user);
   }
 }

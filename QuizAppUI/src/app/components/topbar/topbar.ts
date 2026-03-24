@@ -23,7 +23,9 @@ export class Topbar {
   }
 
   protected collapseMenu(): void {
-    this.collapseMenuChange.emit();
+    if (window.innerWidth < 992) {
+      this.collapseMenuChange.emit();
+    }
   }
 
   protected logout(): void {

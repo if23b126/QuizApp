@@ -3,16 +3,22 @@ import {Router} from '@angular/router';
 import {QuizAppService} from '../../services/quiz-app-service';
 import {User} from '../../models/user';
 import {AuthForm} from '../auth-form/auth-form';
+import {AlertComponent} from 'ngx-bootstrap/alert';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.html',
   styleUrl: './login.css',
   imports: [
-    AuthForm
+    AuthForm,
+    AlertComponent
   ]
 })
 export class Login {
+
+  protected loginError = false;
+  protected errorMessage = '';
+
   constructor(
     private readonly router: Router,
     private readonly quizAppService: QuizAppService
@@ -28,7 +34,8 @@ export class Login {
         });
       },
       error: (err) => {
-        console.error(err);
+        this.loginError = true;
+        this.errorMessage = err.error.message;
       }
     });
   }

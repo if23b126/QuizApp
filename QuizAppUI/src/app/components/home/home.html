@@ -1,10 +1,10 @@
 @if (successMessage) {
-  <alert [dismissible]="true" type="success">
+  <alert [dismissible]="true" type="success" (onClosed)="successMessage = !successMessage">
     <strong>Success!</strong> You successfully logged in.
   </alert>
 }
 @if (signUpSuccess) {
-  <alert [dismissible]="true" type="success">
+  <alert [dismissible]="true" type="success" (onClosed)="signUpSuccess = !signUpSuccess">
     <strong>Success!</strong> You successfully signed up.
   </alert>
 }

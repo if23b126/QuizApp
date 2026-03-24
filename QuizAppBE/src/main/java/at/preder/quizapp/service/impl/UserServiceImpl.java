@@ -53,7 +53,7 @@ public class UserServiceImpl implements UserService {
         userEntity.setPassword(passwordEncoder.encode(user.getPassword()));
         userRepository.save(userEntity);
         return ResponseDto.builder()
-                .status(200)
+                .status(201)
                 .message("User created successful")
                 .build();
     }

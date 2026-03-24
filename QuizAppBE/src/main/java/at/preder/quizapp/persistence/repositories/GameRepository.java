@@ -9,6 +9,6 @@ import java.util.UUID;
 
 public interface GameRepository extends JpaRepository<GameEntity, UUID> {
 
-    @Query("SELECT g FROM GameEntity g WHERE g.userID = :userId or g.isPublic = true")
+    @Query("SELECT g FROM GameEntity g WHERE g.userID = :userId or g.publicGame = true")
     List<GameEntity> getAllGamesForUser(UUID userId);
 }

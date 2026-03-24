@@ -28,7 +28,7 @@ public class GameController implements GameApi {
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
     @Override
-    public ResponseEntity<ResponseDto> createNewQuiz(List<GameRequestBodyDto> gameRequestBody) {
+    public ResponseEntity<ResponseDto> createNewQuiz(GameRequestBodyDto gameRequestBody) {
         ResponseDto response;
 
         ServletRequestAttributes attrs = (ServletRequestAttributes) RequestContextHolder.currentRequestAttributes();

@@ -155,7 +155,10 @@
             "content": {
               "application/json":{
                 "schema": {
-                  "$ref": "#/components/schemas/GameRequestBodyArray"
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GameRequestBody"
+                  }
                 }
               }
             }
@@ -193,7 +196,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/GameRequestBodyArray"
+                "$ref": "#/components/schemas/GameRequestBody"
               }
             }
           }
@@ -301,7 +304,10 @@
             "type": "string",
             "format": "uuid"
           },
-          "isPublic": {
+          "title": {
+            "type": "string"
+          },
+          "publicGame": {
             "type": "boolean"
           },
           "dateCreated": {
@@ -398,11 +404,11 @@
           }
         }
       },
-      "GameRequestBody": {
+      "QuestionRequestBody": {
         "type": "object",
         "required": [
           "question",
-          "isPublic",
+          "publicGame",
           "correctAnswer",
           "wrongAnswer1",
           "wrongAnswer2",
@@ -413,9 +419,6 @@
             "nullable": false,
             "type": "string",
             "x-field-extra-annotation": "@NotEmpty"
-          },
-          "isPublic": {
-            "type": "boolean"
           },
           "correctAnswer": {
             "$ref": "#/components/schemas/Answer"
@@ -431,10 +434,26 @@
           }
         }
       },
-      "GameRequestBodyArray": {
-        "type": "array",
-        "items":{
-          "$ref": "#/components/schemas/GameRequestBody"
+      "GameRequestBody": {
+        "required": [
+          "title",
+          "question"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "x-field-extra-annotation": "@NotEmpty"
+          },
+          "publicGame": {
+            "type": "boolean"
+          },
+          "question": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/QuestionRequestBody"
+          }
+        }
         }
       },
       "Response": {

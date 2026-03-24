@@ -38,15 +38,20 @@ public class GameServiceImpl implements GameService {
     @Override
     public List<GameRequestBodyDto> getQuizzes(UUID uid) {
         List<GameRequestBodyDto> response = new ArrayList<>();
+        List<QuestionRequestBodyDto> questions = new ArrayList<>();
 
         List<GameDto> games = gameMapper.toDto(gameRepository.getAllGamesForUser(uid));
 
         for (GameDto game: games) {
+            GameRequestBodyDto gameRequestBodyDto = new GameRequestBodyDto();
             GameQuestionDto gameQuestion = gameQuestionMapper.toDto(gameQuestionRepository.getQuestionForGameID(game.getGameID()));
+
+            gameRequestBodyDto.setTitle(game.getTitle());
+            gameRequestBodyDto.setPublicGame(game.isPublicGame());
 
             QuestionDto question = questionMapper.toDto(Objects.requireNonNull(questionRepository.findById(gameQuestion.getQuestionID()).orElse(null)));
             if (question == null){
-                return new ArrayList<>();
+                return Collections.emptyList();
             }
 
             List<AnswerDto> answers = answerMapper.toDto(answerRepository.findByQuestionID(question.getQuestionID()));
@@ -62,20 +67,22 @@ public class GameServiceImpl implements GameService {
                 }
             }
 
-            response.add(GameRequestBodyDto.builder()
+            questions.add(QuestionRequestBodyDto.builder()
                     .question(question.getQuestionText())
                     .correctAnswer(correctAnswer)
                     .wrongAnswer1(wrongAnswers.get(0))
                     .wrongAnswer2(wrongAnswers.get(1))
                     .wrongAnswer3(wrongAnswers.get(2))
                     .build());
+            gameRequestBodyDto.setQuestion(questions);
+            response.add(gameRequestBodyDto);
         }
 
         return response;
     }
 
     @Override
-    public ResponseDto createQuiz(List<GameRequestBodyDto> games, String username) {
+    public ResponseDto createQuiz(GameRequestBodyDto gameRequest, String username) {
         if (!userService.userNameExists(username)) {
             return ResponseDto.builder()
                     .status(404)
@@ -85,13 +92,15 @@ public class GameServiceImpl implements GameService {
 
         GameEntity game = GameEntity.builder()
                 .userID(userService.getUserIdFromUsername(username))
+                .title(gameRequest.getTitle())
+                .publicGame(gameRequest.isPublicGame())
                 .dateCreated(OffsetDateTime.now())
                 .dateEdited(OffsetDateTime.now())
                 .build();
         game = gameRepository.save(game);
 
         int counter = 0;
-        for (GameRequestBodyDto requestBody : games) {
+        for (QuestionRequestBodyDto requestBody : gameRequest.getQuestion()) {
             GameQuestionEntity gameQuestion = GameQuestionEntity.builder()
                     .gameID(game.getGameID())
                     .orderIndex(counter++)
@@ -101,7 +110,6 @@ public class GameServiceImpl implements GameService {
             gameQuestion = gameQuestionRepository.save(gameQuestion);
 
             game.setGameQuestionID(gameQuestion.getGameQuestionID());
-            game.setPublic(requestBody.isPublic());
             game = gameRepository.save(game);
 
             QuestionEntity question = QuestionEntity.builder()

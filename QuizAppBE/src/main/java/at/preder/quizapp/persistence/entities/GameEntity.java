@@ -25,8 +25,10 @@ public class GameEntity {
     private UUID gameQuestionID;
     @Column(name="userid")
     private UUID userID;
-    @Column(name="ispublic")
-    private boolean isPublic;
+    @Column(name="title")
+    private String title;
+    @Column(name="publicgame")
+    private boolean publicGame;
     @Column(name="datecreated")
     private OffsetDateTime dateCreated;
     @Column(name="dateedited")

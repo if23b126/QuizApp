@@ -14,7 +14,8 @@ public class GameMapper extends AbstractMapper<GameEntity, GameDto>{
                 .gameID(entity.getGameID())
                 .gameQuestionID(entity.getGameQuestionID())
                 .userID(entity.getUserID())
-                .isPublic(entity.isPublic())
+                .title(entity.getTitle())
+                .publicGame(entity.isPublicGame())
                 .dateCreated(entity.getDateCreated())
                 .dateEdited(entity.getDateEdited())
                 .build();
@@ -26,7 +27,8 @@ public class GameMapper extends AbstractMapper<GameEntity, GameDto>{
                 .gameID(dto.getGameID())
                 .gameQuestionID(dto.getGameQuestionID())
                 .userID(dto.getUserID())
-                .isPublic(dto.isPublic())
+                .title(dto.getTitle())
+                .publicGame(dto.isPublicGame())
                 .dateCreated(dto.getDateCreated())
                 .dateEdited(dto.getDateEdited())
                 .build();

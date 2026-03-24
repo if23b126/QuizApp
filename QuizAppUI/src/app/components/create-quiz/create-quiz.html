@@ -1,0 +1,99 @@
+<div class="create-quiz-shell">
+  <div class="create-quiz-card">
+    <div class="header-row">
+      <div>
+        <h1>Create Quiz</h1>
+        <p>Build a new quiz game with questions, answers, and images.</p>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="saveQuiz()" class="quiz-form">
+      <section class="quiz-section">
+        <label class="section-label" for="quizTitle">Quiz title</label>
+        <input
+          id="quizTitle"
+          type="text"
+          class="form-control form-control-lg"
+          placeholder="Name of game"
+          formControlName="title"
+        />
+        @if (form.get('title')?.touched && form.get('title')?.invalid) {
+          <div class="field-error">Please enter a quiz title.</div>
+        }
+      </section>
+
+      <section class="questions-list" formArrayName="questions">
+        @for (questionGroup of questions.controls; track $index; let i = $index) {
+          <div class="question-card" [formGroupName]="i">
+            <div class="question-card-header">
+              <h2>Question {{ i + 1 }}</h2>
+
+              <button
+                type="button"
+                class="icon-button danger"
+                (click)="removeQuestion(i)"
+                aria-label="Remove question"
+              >
+                −
+              </button>
+            </div>
+
+            <div class="question-grid">
+              <div class="field full-width">
+                <label>Question</label>
+                <input type="text" class="form-control" placeholder="Write your question" formControlName="question" />
+              </div>
+
+              <div class="field">
+                <label>Correct answer</label>
+                <input type="text" class="form-control" placeholder="Correct answer" formControlName="correctAnswer" />
+              </div>
+
+              <div class="field">
+                <label>Wrong answer 1</label>
+                <input type="text" class="form-control" placeholder="Wrong answer 1" formControlName="wrongAnswer1" />
+              </div>
+
+              <div class="field">
+                <label>Wrong answer 2</label>
+                <input type="text" class="form-control" placeholder="Wrong answer 2" formControlName="wrongAnswer2" />
+              </div>
+
+              <div class="field">
+                <label>Wrong answer 3</label>
+                <input type="text" class="form-control" placeholder="Wrong answer 3" formControlName="wrongAnswer3" />
+              </div>
+
+              <div class="field full-width">
+                <label>Question image</label>
+                <input
+                  type="file"
+                  class="form-control"
+                  accept="image/*"
+                  (change)="onImageSelected($event, i)"
+                />
+
+                @if (imagePreviews[i]) {
+                  <div class="image-preview">
+                    <img [src]="imagePreviews[i]" alt="Question preview" />
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </section>
+
+      <div class="actions-row">
+        <button type="button" class="add-question-button" (click)="addQuestion()">
+          + Add question
+        </button>
+
+        <div class="save-actions">
+          <button type="button" class="cancel-button">Cancel</button>
+          <button type="submit" class="save-button">Save quiz</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

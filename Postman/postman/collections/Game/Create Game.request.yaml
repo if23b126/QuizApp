@@ -5,28 +5,29 @@ method: POST
 body:
   type: json
   content: |-
-    [
-      {
-        "question": "What is 1+1",
+    {
+        "title": "this is a testquiz",
         "isPublic": true,
-        "correctAnswer": {
-          "answer": "2",
-          "isCorrect": true
-        },
-        "wrongAnswer1": {
-          "answer": "1",
-          "isCorrect": false
-        },
-        "wrongAnswer2": {
-          "answer": "3",
-          "isCorrect": false
-        },
-        "wrongAnswer3": {
-          "answer": "11",
-          "isCorrect": false
-        }
-      }
-    ]
+        "question": [{
+            "question": "What is 1+1",
+            "correctAnswer": {
+            "answer": "2",
+            "isCorrect": true
+            },
+            "wrongAnswer1": {
+            "answer": "1",
+            "isCorrect": false
+            },
+            "wrongAnswer2": {
+            "answer": "3",
+            "isCorrect": false
+            },
+            "wrongAnswer3": {
+            "answer": "11",
+            "isCorrect": false
+            }
+        }]
+    }
 auth:
   type: bearer
   credentials:

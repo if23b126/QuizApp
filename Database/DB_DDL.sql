@@ -32,7 +32,8 @@ CREATE TABLE IF NOT EXISTS quizapp.Game (
     gameID UUID,
     gameQuestionID UUID,
     userID UUID,
-    isPublic BOOLEAN,
+    title VARCHAR(255),
+    publicGame BOOLEAN,
     dateCreated TIMESTAMP,
     dateEdited TIMESTAMP,
     PRIMARY KEY (gameID)

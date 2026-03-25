@@ -5,6 +5,7 @@ import { User } from '../models/user';
 import { JwtResponse } from '../models/jwtResponse';
 import { AppConfigService } from './app-config-service';
 import {Response} from '../models/response';
+import {GameRequestBody} from '../models/gameRequestBody';
 
 @Injectable({
   providedIn: 'root',
@@ -19,5 +20,9 @@ export class QuizAppService {
 
   public signUp(user: User): Observable<Response> {
     return this.http.post<Response>(`${this.config.apiUrl}/user`, user);
+  }
+
+  public createQuiz(game: GameRequestBody): Observable<Response> {
+    return this.http.post<Response>(`${this.config.apiUrl}/game`, game);
   }
 }

@@ -7,7 +7,7 @@ body:
   content: |-
     {
         "username": "chreder",
-        "password": "asdfg12345"
+        "password": "Asdfg12345!"
     }
 settings:
   disableUrlEncoding: false

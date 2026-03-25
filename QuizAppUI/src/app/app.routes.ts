@@ -8,6 +8,6 @@ export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'home', component: Home },
   { path: 'login', component: Login },
-  { path: 'signUp', component: SignUp},
+  { path: 'sign-up', component: SignUp},
   { path: 'create-quiz', component: CreateQuiz},
 ];

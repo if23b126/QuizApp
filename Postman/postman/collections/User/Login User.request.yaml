@@ -7,7 +7,7 @@ body:
   content: |-
     {
         "username": "chreder",
-        "password": "asdfg12345"
+        "password": "JhuBhc2.c"
     }
 scripts:
   - type: afterResponse

@@ -38,42 +38,44 @@ public class GameServiceImpl implements GameService {
     @Override
     public List<GameRequestBodyDto> getQuizzes(UUID uid) {
         List<GameRequestBodyDto> response = new ArrayList<>();
-        List<QuestionRequestBodyDto> questions = new ArrayList<>();
 
         List<GameDto> games = gameMapper.toDto(gameRepository.getAllGamesForUser(uid));
 
         for (GameDto game: games) {
+            List<QuestionRequestBodyDto> questions = new ArrayList<>();
             GameRequestBodyDto gameRequestBodyDto = new GameRequestBodyDto();
-            GameQuestionDto gameQuestion = gameQuestionMapper.toDto(gameQuestionRepository.getQuestionForGameID(game.getGameID()));
+            List<GameQuestionDto> gameQuestions = gameQuestionMapper.toDto(gameQuestionRepository.getQuestionForGameID(game.getGameID()));
 
             gameRequestBodyDto.setTitle(game.getTitle());
             gameRequestBodyDto.setPublicGame(game.isPublicGame());
 
-            QuestionDto question = questionMapper.toDto(Objects.requireNonNull(questionRepository.findById(gameQuestion.getQuestionID()).orElse(null)));
-            if (question == null){
-                return Collections.emptyList();
-            }
-
-            List<AnswerDto> answers = answerMapper.toDto(answerRepository.findByQuestionID(question.getQuestionID()));
-
-            AnswerDto correctAnswer = null;
-            List<AnswerDto> wrongAnswers = new ArrayList<>();
-
-            for (AnswerDto answer: answers) {
-                if (answer.isCorrect()){
-                    correctAnswer = answer;
-                } else {
-                    wrongAnswers.add(answer);
+            for (GameQuestionDto gameQuestion: gameQuestions) {
+                QuestionDto question = questionMapper.toDto(Objects.requireNonNull(questionRepository.findById(gameQuestion.getQuestionID()).orElse(null)));
+                if (question == null) {
+                    return Collections.emptyList();
                 }
-            }
 
-            questions.add(QuestionRequestBodyDto.builder()
-                    .question(question.getQuestionText())
-                    .correctAnswer(correctAnswer)
-                    .wrongAnswer1(wrongAnswers.get(0))
-                    .wrongAnswer2(wrongAnswers.get(1))
-                    .wrongAnswer3(wrongAnswers.get(2))
-                    .build());
+                List<AnswerDto> answers = answerMapper.toDto(answerRepository.findByQuestionID(question.getQuestionID()));
+
+                AnswerDto correctAnswer = null;
+                List<AnswerDto> wrongAnswers = new ArrayList<>();
+
+                for (AnswerDto answer : answers) {
+                    if (answer.isCorrect()) {
+                        correctAnswer = answer;
+                    } else {
+                        wrongAnswers.add(answer);
+                    }
+                }
+
+                questions.add(QuestionRequestBodyDto.builder()
+                        .question(question.getQuestionText())
+                        .correctAnswer(correctAnswer)
+                        .wrongAnswer1(wrongAnswers.get(0))
+                        .wrongAnswer2(wrongAnswers.get(1))
+                        .wrongAnswer3(wrongAnswers.get(2))
+                        .build());
+            }
             gameRequestBodyDto.setQuestion(questions);
             response.add(gameRequestBodyDto);
         }

@@ -1,4 +1,9 @@
 <div class="create-quiz-shell">
+  @if (loginError) {
+    <alert [dismissible]="true" type="danger">
+      <strong>Error!</strong> {{ errorMessage }}
+    </alert>
+  }
   <div class="create-quiz-card">
     <div class="header-row">
       <div>
@@ -20,9 +25,19 @@
         @if (form.get('title')?.touched && form.get('title')?.invalid) {
           <div class="field-error">Please enter a quiz title.</div>
         }
+
+            <div class="form-check">
+              <input
+                id="publicGame"
+                type="checkbox"
+                class="form-check-input"
+                formControlName="publicGame"
+              />
+              <label class="form-check-label" for="publicGame">Public game</label>
+            </div>
       </section>
 
-      <section class="questions-list" formArrayName="questions">
+      <section class="questions-list" formArrayName="question">
         @for (questionGroup of questions.controls; track $index; let i = $index) {
           <div class="question-card" [formGroupName]="i">
             <div class="question-card-header">
@@ -34,7 +49,7 @@
                 (click)="removeQuestion(i)"
                 aria-label="Remove question"
               >
-                −
+                <img ngSrc="assets/svg/minus.svg" alt="Remove question icon" height="30" width="30">
               </button>
             </div>
 
@@ -86,11 +101,11 @@
 
       <div class="actions-row">
         <button type="button" class="add-question-button" (click)="addQuestion()">
-          + Add question
+          <img ngSrc="assets/svg/plus.svg" alt="Add question icon" height="30" width="30"> Add question
         </button>
 
         <div class="save-actions">
-          <button type="button" class="cancel-button">Cancel</button>
+          <button type="button" class="cancel-button" (click)="cancel()">Cancel</button>
           <button type="submit" class="save-button">Save quiz</button>
         </div>
       </div>

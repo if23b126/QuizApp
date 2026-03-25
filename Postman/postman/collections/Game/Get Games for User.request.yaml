@@ -1,6 +1,6 @@
 $kind: http-request
 name: Get Games for User
-url: http://localhost:8080/game/6b960c81-ceaf-4484-935d-4f90cbab49dd
+url: http://localhost:8080/game/8b06cd90-b658-448d-a1e6-c8272f07c352
 method: GET
 auth:
   type: bearer

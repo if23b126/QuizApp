@@ -8,3 +8,8 @@
     <strong>Success!</strong> You successfully signed up.
   </alert>
 }
+@if (createQuizSuccess) {
+  <alert [dismissible]="true" type="success" (onClosed)="createQuizSuccess = !createQuizSuccess">
+    <strong>Success!</strong> Quiz created successfully.
+  </alert>
+}

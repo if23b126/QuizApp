@@ -12,4 +12,5 @@ import {AlertComponent} from 'ngx-bootstrap/alert';
 export class Home {
   protected successMessage = history.state?.loginSuccess === true;
   protected signUpSuccess = history.state?.signUpSuccess === true;
+  protected createQuizSuccess = history.state?.createQuizSuccess === true;
 }

@@ -31,6 +31,7 @@ export class CreateQuiz {
     title: ['', [Validators.required, Validators.minLength(3)]],
     publicGame: [false],
     question: this.fb.array([this.createQuestionGroup()]),
+    image: ['']
   });
 
   protected imagePreviews: string[] = [];
@@ -65,7 +66,9 @@ export class CreateQuiz {
 
     const reader = new FileReader();
     reader.onload = () => {
-      this.imagePreviews[index] = String(reader.result ?? '');
+      const base64 = String(reader.result ?? '');
+      this.imagePreviews[index] = base64;
+      this.questions.at(index).get('image')?.setValue(base64);
     };
     reader.readAsDataURL(file);
   }
@@ -91,7 +94,7 @@ export class CreateQuiz {
           wrongAnswer1: <Answer>{ answer: question.wrongAnswer1, isCorrect: false },
           wrongAnswer2: <Answer>{ answer: question.wrongAnswer2, isCorrect: false },
           wrongAnswer3: <Answer>{ answer: question.wrongAnswer3, isCorrect: false },
-          //image: question.image,
+          image: <string>question.image,
         };
       })
     }
@@ -115,7 +118,8 @@ export class CreateQuiz {
       correctAnswer: ['', Validators.required],
       wrongAnswer1: ['', Validators.required],
       wrongAnswer2: ['', Validators.required],
-      wrongAnswer3: ['', Validators.required]
+      wrongAnswer3: ['', Validators.required],
+      image: ['']
     });
   }
 }

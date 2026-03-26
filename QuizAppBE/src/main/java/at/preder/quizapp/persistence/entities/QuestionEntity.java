@@ -20,9 +20,12 @@ public class QuestionEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name="questionid")
     private UUID questionID;
-
-    @Column(name= "questiontext")
+    @Column(name="questiontext")
     private String questionText;
+    @Column(name="filelocation")
+    private String fileLocation;
+    @Column(name="filetype")
+    private String fileType;
     @Column(name="datecreated")
     private OffsetDateTime dateCreated;
     @Column(name="dateedited")

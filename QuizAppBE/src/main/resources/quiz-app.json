@@ -135,20 +135,11 @@
         }]
       }
     },
-    "/game/{userid}": {
+    "/game": {
       "get" : {
         "operationId": "getGames",
         "tags": ["Game"],
         "description": "Get public games and games belonging to the user",
-        "parameters": [{
-          "required": true,
-          "name": "userid",
-          "in": "path",
-          "schema": {
-            "type": "string",
-            "format": "uuid"
-          }
-        }],
         "responses": {
           "200": {
             "description": "A list of all available games",
@@ -184,9 +175,7 @@
             }
           }
         }
-      }
-    },
-    "/game": {
+      },
       "post": {
         "operationId": "createNewQuiz",
         "tags": ["Game"],
@@ -394,6 +383,12 @@
           "questionText": {
             "type": "string"
           },
+          "fileLocation": {
+            "type": "string"
+          },
+          "fileType": {
+            "type": "string"
+          },
           "dateCreated": {
             "type": "string",
             "format": "date-time"
@@ -431,6 +426,12 @@
           },
           "wrongAnswer3": {
             "$ref": "#/components/schemas/Answer"
+          },
+          "image": {
+            "type": "string"
+          },
+          "fileExtension": {
+            "type": "string"
           }
         }
       },

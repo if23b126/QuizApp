@@ -6,5 +6,5 @@ export interface QuestionRequestBody {
   wrongAnswer1: Answer,
   wrongAnswer2: Answer,
   wrongAnswer3: Answer,
-  //image: Binary | null
+  image: string | null
 }

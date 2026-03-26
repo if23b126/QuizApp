@@ -13,6 +13,8 @@ public class QuestionMapper extends AbstractMapper<QuestionEntity, QuestionDto> 
         return QuestionEntity.builder()
                 .questionID(dto.getQuestionID())
                 .questionText(dto.getQuestionText())
+                .fileLocation(dto.getFileLocation())
+                .fileType(dto.getFileType())
                 .dateCreated(dto.getDateCreated())
                 .dateEdited(dto.getDateEdited())
                 .build();
@@ -23,6 +25,8 @@ public class QuestionMapper extends AbstractMapper<QuestionEntity, QuestionDto> 
         return QuestionDto.builder()
                 .questionID(entity.getQuestionID())
                 .questionText(entity.getQuestionText())
+                .fileLocation(entity.getFileLocation())
+                .fileType(entity.getFileType())
                 .dateCreated(entity.getDateCreated())
                 .dateEdited(entity.getDateEdited())
                 .build();

@@ -30,18 +30,19 @@ public class GameController implements GameApi {
     @Override
     public ResponseEntity<ResponseDto> createNewQuiz(GameRequestBodyDto gameRequestBody) {
         ResponseDto response;
-
-        ServletRequestAttributes attrs = (ServletRequestAttributes) RequestContextHolder.currentRequestAttributes();
-        HttpServletRequest request = attrs.getRequest();
-        String username = jwtTokenProvider.getUsername(jwtAuthenticationFilter.getTokenFromRequest(request));
-
-        response = gameService.createQuiz(gameRequestBody, username);
+        response = gameService.createQuiz(gameRequestBody, getCurrentUsername());
         return new ResponseEntity<>(response, HttpStatus.valueOf(response.getStatus()));
     }
 
     @Override
-    public ResponseEntity<List<GameRequestBodyDto>> getGames(UUID userid) {
-        List<GameRequestBodyDto> games = gameService.getQuizzes(userid);
+    public ResponseEntity<List<GameRequestBodyDto>> getGames() {
+        List<GameRequestBodyDto> games = gameService.getQuizzes(getCurrentUsername());
         return new ResponseEntity<>(games, HttpStatus.OK);
+    }
+
+    private String getCurrentUsername() {
+        ServletRequestAttributes attrs = (ServletRequestAttributes) RequestContextHolder.currentRequestAttributes();
+        HttpServletRequest request = attrs.getRequest();
+        return jwtTokenProvider.getUsername(jwtAuthenticationFilter.getTokenFromRequest(request));
     }
 }

@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface GameService {
-    List<GameRequestBodyDto> getQuizzes(UUID uid);
+    List<GameRequestBodyDto> getQuizzes(String username);
 
     ResponseDto createQuiz(GameRequestBodyDto game, String username);
 }

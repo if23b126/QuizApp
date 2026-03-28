@@ -1,0 +1,91 @@
+<div class="quiz-page">
+  <div class="quiz-panel">
+    @if (quiz) {
+      <div class="quiz-top">
+        <div>
+          <h1 class="page-title">{{ quiz.title }}</h1>
+          <p class="page-subtitle">
+            {{ quiz.publicGame ? 'Public quiz' : 'Private quiz' }}
+          </p>
+        </div>
+
+        <button type="button" class="host-button" (click)="startHosting()">
+          Start hosting
+        </button>
+      </div>
+
+      <div class="quiz-meta">
+        <div class="meta-item">
+          <span class="meta-label">Title</span>
+          <span class="meta-value">{{ quiz.title }}</span>
+        </div>
+
+        <div class="meta-item">
+          <span class="meta-label">Visibility</span>
+          <span class="meta-value">{{ quiz.publicGame ? 'Public game' : 'Private game' }}</span>
+        </div>
+
+        <div class="meta-item">
+          <span class="meta-label">Questions</span>
+          <span class="meta-value">{{ quiz.question.length }}</span>
+        </div>
+      </div>
+
+      <div class="question-list">
+        @for (question of quiz.question; track question.question) {
+          <div class="question-card">
+            <div class="question-header">
+              <h2 class="question-title">Question</h2>
+              <span class="question-number">Question {{ $index + 1 }}</span>
+            </div>
+
+            <div class="question-body">
+              <div class="field-block full-width">
+                <span class="field-label">Question text</span>
+                <div class="field-value">{{ question.question }}</div>
+              </div>
+
+              @if (question.image) {
+                <div class="field-block full-width">
+                  <span class="field-label">Question image</span>
+                  <img class="question-image" [src]="question.image" [alt]="question.question" />
+                </div>
+              }
+
+              <div class="answers-grid">
+                <div class="field-block">
+                  <span class="field-label">Correct answer</span>
+                  <div class="field-value answer correct">{{ question.correctAnswer.answer }}</div>
+                </div>
+
+                <div class="field-block">
+                  <span class="field-label">Wrong answer 1</span>
+                  <div class="field-value answer">{{ question.wrongAnswer1.answer }}</div>
+                </div>
+
+                <div class="field-block">
+                  <span class="field-label">Wrong answer 2</span>
+                  <div class="field-value answer">{{ question.wrongAnswer2.answer }}</div>
+                </div>
+
+                <div class="field-block">
+                  <span class="field-label">Wrong answer 3</span>
+                  <div class="field-value answer">{{ question.wrongAnswer3.answer }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="quiz-actions">
+        <button type="button" class="back-button" (click)="goBack()">Back</button>
+      </div>
+    } @else if (notFound) {
+      <div class="not-found">
+        <h2>Quiz not found</h2>
+        <button type="button" class="back-button" (click)="goBack()">Back</button>
+      </div>
+    }
+  </div>
+</div>

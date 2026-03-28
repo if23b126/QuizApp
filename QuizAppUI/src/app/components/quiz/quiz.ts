@@ -1,0 +1,46 @@
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { QuizAppService } from '../../services/quiz-app-service';
+import { GameRequestBody } from '../../models/gameRequestBody';
+
+@Component({
+  selector: 'app-quiz',
+  imports: [],
+  templateUrl: './quiz.html',
+  styleUrl: './quiz.css',
+})
+export class Quiz implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+
+  protected readonly quizSlug = this.route.snapshot.paramMap.get('slug') ?? 'quiz';
+  protected quiz: GameRequestBody | undefined = undefined;
+  protected notFound = false;
+
+  constructor(
+    private readonly quizAppService: QuizAppService,
+    private readonly router: Router
+  ) {}
+
+  ngOnInit(): void {
+    this.quizAppService.getQuizzes().subscribe((quizzes) => {
+      this.quiz = quizzes.find(
+        q => q.title.toLowerCase().replaceAll(' ', '-') === this.quizSlug
+      );
+
+      this.notFound = !this.quiz;
+    });
+  }
+
+  protected goBack(): void {
+    this.router.navigate(['/home']);
+  }
+
+  protected startHosting(): void {
+    if (!this.quiz) {
+      return;
+    }
+
+    // navigate or call hosting logic here
+    console.log('Hosting quiz:', this.quiz.title);
+  }
+}

@@ -13,3 +13,27 @@
     <strong>Success!</strong> Quiz created successfully.
   </alert>
 }
+
+
+<div class="home-page">
+  <div class="home-panel">
+    @if (localStorage.getItem('token') === null) {
+      <h1 class="page-title">Public Quizzes</h1>
+    }
+    @else {
+      <h1 class="page-title">My Quizzes + Public Quizzes</h1>
+    }
+
+    <div class="quiz-grid">
+      @for (quiz of quizzes; track quiz.title) {
+        <a class="quiz-card" [routerLink]="'/quiz/' + slugs[quiz.title]">
+          <div class="quiz-image-wrap">
+            <img class="quiz-image" [src]="images[quiz.title]" [alt]="quiz.title"/>
+          </div>
+
+          <h2 class="quiz-title">{{ quiz.title }}</h2>
+        </a>
+      }
+    </div>
+  </div>
+</div>

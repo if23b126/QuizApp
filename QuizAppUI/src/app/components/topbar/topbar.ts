@@ -1,6 +1,7 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, inject, Input, Output} from '@angular/core';
 import {NgOptimizedImage} from '@angular/common';
-import {RouterLink} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
+import {Home} from '../home/home';
 
 @Component({
   selector: 'app-topbar',
@@ -12,6 +13,10 @@ import {RouterLink} from '@angular/router';
   styleUrl: './topbar.css',
 })
 export class Topbar {
+
+  constructor(private readonly router: Router) {
+  }
+
   @Input() title = '';
 
   @Input() isMenuCollapsed = true;
@@ -31,6 +36,7 @@ export class Topbar {
   protected logout(): void {
     localStorage.removeItem('token');
     this.collapseMenu();
+    this.router.navigate(['/home']);
   }
 
   protected readonly localStorage = localStorage;

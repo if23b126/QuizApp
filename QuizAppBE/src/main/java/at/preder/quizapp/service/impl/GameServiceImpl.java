@@ -1,6 +1,5 @@
 package at.preder.quizapp.service.impl;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -73,13 +72,7 @@ public class GameServiceImpl implements GameService {
                     }
                 }
 
-                byte[] imageBytes;
-                try {
-                    imageBytes = Files.readAllBytes(Paths.get(question.getFileLocation()));
-                } catch(IOException e) {
-                    log.error("Error reading file", e);
-                    return Collections.emptyList();
-                }
+                byte[] imageBytes = getFileBytes(question.getFileLocation());
 
                 questions.add(QuestionRequestBodyDto.builder()
                         .question(question.getQuestionText())
@@ -136,20 +129,12 @@ public class GameServiceImpl implements GameService {
                     .build();
             question = questionRepository.save(question);
 
-            Path destinationFile = Path.of(System.getProperty("user.home"), "images", question.getQuestionID().toString() + "." + requestBody.getFileExtension());
-
-            try {
-                byte[] imageBytes = Base64.getDecoder().decode(requestBody.getImage().split(",")[1]);
-                Files.write(destinationFile, imageBytes);
-            } catch (IOException e) {
-                log.error("Error creating file", e);
-                return ResponseDto.builder()
-                        .status(500)
-                        .message("Error creating file")
-                        .build();
+            String destinationFile = "";
+            if (!requestBody.getImage().isEmpty()) {
+                destinationFile = saveFile(question, requestBody);
             }
 
-            question.setFileLocation(destinationFile.toString());
+            question.setFileLocation(destinationFile);
             question.setFileType(requestBody.getImage().split(",")[0]);
             question = questionRepository.save(question);
 
@@ -190,5 +175,28 @@ public class GameServiceImpl implements GameService {
 
     private UUID getUserIdFromUsername(String username) {
         return userService.getUserIdFromUsername(username);
+    }
+
+    private byte[] getFileBytes(String filePath) {
+        try {
+            return Files.readAllBytes(Paths.get(filePath));
+        } catch(IOException e) {
+            log.error("Error reading file", e);
+            return new byte[0];
+        }
+    }
+
+    private String saveFile(QuestionEntity question, QuestionRequestBodyDto requestBody) {
+        Path destinationFile = Path.of(System.getProperty("user.home"), "images", question.getQuestionID().toString() + "." + requestBody.getFileExtension());
+
+        try {
+            byte[] imageBytes = Base64.getDecoder().decode(requestBody.getImage().split(",")[1]);
+            Files.write(destinationFile, imageBytes);
+        } catch (IOException e) {
+            log.error("Error creating file", e);
+            return "Error creating file: " + e.getMessage();
+        }
+
+        return destinationFile.toString();
     }
 }

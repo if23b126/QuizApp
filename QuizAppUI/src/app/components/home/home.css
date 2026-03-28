@@ -1,16 +1,13 @@
 :host {
   display: block;
-  min-height: 100%;
 }
 
 .home-page {
-  min-height: calc(100vh - 2rem);
   padding: 12px;
   background: #f8f9fa;
 }
 
 .home-panel {
-  min-height: calc(100vh - 2rem);
   border: 6px solid #d7d7d7;
   border-radius: 20px;
   background: #eef4cf;

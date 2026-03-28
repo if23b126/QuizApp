@@ -38,7 +38,7 @@
       </section>
 
       <section class="questions-list" formArrayName="question">
-        @for (questionGroup of questions.controls; track $index; let i = $index) {
+        @for (_ of questions.controls; track $index; let i = $index) {
           <div class="question-card" [formGroupName]="i">
             <div class="question-card-header">
               <h2>Question {{ i + 1 }}</h2>
@@ -55,36 +55,37 @@
 
             <div class="question-grid">
               <div class="field full-width">
-                <label>Question</label>
-                <input type="text" class="form-control" placeholder="Write your question" formControlName="question" />
+                <label for="question">Question</label>
+                <input type="text" class="form-control" placeholder="Write your question" id="question" formControlName="question" />
               </div>
 
               <div class="field">
-                <label>Correct answer</label>
-                <input type="text" class="form-control" placeholder="Correct answer" formControlName="correctAnswer" />
+                <label for="correctAnswer">Correct answer</label>
+                <input type="text" class="form-control" placeholder="Correct answer" id="correctAnswer" formControlName="correctAnswer" />
               </div>
 
               <div class="field">
-                <label>Wrong answer 1</label>
-                <input type="text" class="form-control" placeholder="Wrong answer 1" formControlName="wrongAnswer1" />
+                <label for="wrongAnswer1">Wrong answer 1</label>
+                <input type="text" class="form-control" placeholder="Wrong answer 1" id="wrongAnswer1" formControlName="wrongAnswer1" />
               </div>
 
               <div class="field">
-                <label>Wrong answer 2</label>
-                <input type="text" class="form-control" placeholder="Wrong answer 2" formControlName="wrongAnswer2" />
+                <label for="wrongAnswer2">Wrong answer 2</label>
+                <input type="text" class="form-control" placeholder="Wrong answer 2" id="wrongAnswer2" formControlName="wrongAnswer2" />
               </div>
 
               <div class="field">
-                <label>Wrong answer 3</label>
-                <input type="text" class="form-control" placeholder="Wrong answer 3" formControlName="wrongAnswer3" />
+                <label for="wrongAnswer3">Wrong answer 3</label>
+                <input type="text" class="form-control" placeholder="Wrong answer 3" id="wrongAnswer3" formControlName="wrongAnswer3"/>
               </div>
 
               <div class="field full-width">
-                <label>Question image</label>
+                <label for="image">Question image</label>
                 <input
                   type="file"
                   class="form-control"
                   accept="image/*"
+                  id="image"
                   (change)="onImageSelected($event, i)"
                 />
 

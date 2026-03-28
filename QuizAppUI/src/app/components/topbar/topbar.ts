@@ -1,7 +1,6 @@
-import {Component, EventEmitter, inject, Input, Output} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {NgOptimizedImage} from '@angular/common';
 import {Router, RouterLink} from '@angular/router';
-import {Home} from '../home/home';
 import {AuthService} from '../../services/auth-service';
 import {QuizAppService} from '../../services/quiz-app-service';
 
@@ -42,7 +41,7 @@ export class Topbar {
     this.authService.logout();
     this.quizAppService.clearQuizzesCache();
     this.collapseMenu();
-    this.router.navigateByUrl('/home');
+    this.router.navigateByUrl('/home').then(() => console.log('Navigation completed'));
   }
 
   protected readonly localStorage = localStorage;

@@ -1,8 +1,7 @@
 import {Component, inject} from '@angular/core';
-import {CommonModule, NgOptimizedImage} from '@angular/common';
-import {ReactiveFormsModule, FormArray, FormBuilder, Validators} from '@angular/forms';
-import {Router} from '@angular/router';
-import {QuestionRequestBody} from '../../models/quesitonRequestBody';
+import { CommonModule, NgOptimizedImage } from '@angular/common';
+import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import {GameRequestBody} from '../../models/gameRequestBody';
 import {QuizAppService} from '../../services/quiz-app-service';
 import {AlertComponent} from 'ngx-bootstrap/alert';
@@ -35,7 +34,6 @@ export class CreateQuiz {
   });
 
   protected imagePreviews: string[] = [];
-
   protected get questions(): FormArray {
     return this.form.get('question') as FormArray;
   }
@@ -66,7 +64,7 @@ export class CreateQuiz {
 
     const reader = new FileReader();
     reader.onload = () => {
-      const base64 = String(reader.result ?? '');
+      const base64 = typeof reader.result === 'string' ? reader.result : '';
       this.imagePreviews[index] = base64;
       this.questions.at(index).get('image')?.setValue(base64);
     };
@@ -87,7 +85,7 @@ export class CreateQuiz {
     let request: GameRequestBody = {
       title: <string>quizData.title,
       publicGame: <boolean>quizData.publicGame,
-      question: <QuestionRequestBody[]>quizData.question.map((question) => {
+      question: quizData.question.map((question: any) => {
         return {
           question: <string>question.question,
           correctAnswer: <Answer>{ answer: question.correctAnswer, isCorrect: true },
@@ -102,7 +100,7 @@ export class CreateQuiz {
     this.quizAppService.createQuiz(request).subscribe({
       next: () => {
         this.router.navigate(['/home'], {
-          state: {createQuizSuccess: true},
+          state: { createQuizSuccess: true },
         });
       },
       error: (err) => {
@@ -112,7 +110,7 @@ export class CreateQuiz {
     });
   }
 
-  private createQuestionGroup() {
+  private createQuestionGroup(): FormGroup {
     return this.fb.group({
       question: ['', Validators.required],
       correctAnswer: ['', Validators.required],

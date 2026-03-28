@@ -45,7 +45,7 @@
                 <div class="field-value">{{ question.question }}</div>
               </div>
 
-              @if (question.image) {
+              @if (question.image !== ",") {
                 <div class="field-block full-width">
                   <span class="field-label">Question image</span>
                   <img class="question-image" [src]="question.image" [alt]="question.question" />

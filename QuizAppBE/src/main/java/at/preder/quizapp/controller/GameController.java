@@ -43,6 +43,7 @@ public class GameController implements GameApi {
     private String getCurrentUsername() {
         ServletRequestAttributes attrs = (ServletRequestAttributes) RequestContextHolder.currentRequestAttributes();
         HttpServletRequest request = attrs.getRequest();
-        return jwtTokenProvider.getUsername(jwtAuthenticationFilter.getTokenFromRequest(request));
+        String token = jwtAuthenticationFilter.getTokenFromRequest(request);
+        return token == null ? null : jwtTokenProvider.getUsername(token);
     }
 }

@@ -4,6 +4,7 @@ import {QuizAppService} from '../../services/quiz-app-service';
 import {User} from '../../models/user';
 import {AuthForm} from '../auth-form/auth-form';
 import {AlertComponent} from 'ngx-bootstrap/alert';
+import {AuthService} from '../../services/auth-service';
 
 @Component({
   selector: 'app-login',
@@ -21,14 +22,15 @@ export class Login {
 
   constructor(
     private readonly router: Router,
-    private readonly quizAppService: QuizAppService
+    private readonly quizAppService: QuizAppService,
+    private readonly authService: AuthService
   ) {
   }
 
   protected onLogin(user: User): void {
     this.quizAppService.login(user).subscribe({
       next: (res) => {
-        localStorage.setItem('token', res.accessToken);
+        this.authService.login(res.accessToken)
         this.router.navigate(['/home'], {
           state: {loginSuccess: true},
         });

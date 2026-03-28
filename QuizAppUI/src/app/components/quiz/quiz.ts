@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import {ChangeDetectorRef, Component, inject, OnInit} from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { QuizAppService } from '../../services/quiz-app-service';
 import { GameRequestBody } from '../../models/gameRequestBody';
@@ -18,17 +18,12 @@ export class Quiz implements OnInit {
 
   constructor(
     private readonly quizAppService: QuizAppService,
-    private readonly router: Router
+    private readonly router: Router,
+    private readonly cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
-    this.quizAppService.getQuizzes().subscribe((quizzes) => {
-      this.quiz = quizzes.find(
-        q => q.title.toLowerCase().replaceAll(' ', '-') === this.quizSlug
-      );
-
-      this.notFound = !this.quiz;
-    });
+    this.loadQuiz();
   }
 
   protected goBack(): void {
@@ -42,5 +37,17 @@ export class Quiz implements OnInit {
 
     // navigate or call hosting logic here
     console.log('Hosting quiz:', this.quiz.title);
+  }
+
+  private loadQuiz(): void {
+    this.quizAppService.getQuizzes().subscribe((quizzes) => {
+      this.quiz = quizzes.find(
+        q => q.title.toLowerCase().replaceAll(' ', '-') === this.quizSlug
+      );
+
+      this.notFound = !this.quiz;
+
+      this.cdr.detectChanges();
+    });
   }
 }

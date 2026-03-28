@@ -2,6 +2,8 @@ import {Component, EventEmitter, inject, Input, Output} from '@angular/core';
 import {NgOptimizedImage} from '@angular/common';
 import {Router, RouterLink} from '@angular/router';
 import {Home} from '../home/home';
+import {AuthService} from '../../services/auth-service';
+import {QuizAppService} from '../../services/quiz-app-service';
 
 @Component({
   selector: 'app-topbar',
@@ -14,12 +16,15 @@ import {Home} from '../home/home';
 })
 export class Topbar {
 
-  constructor(private readonly router: Router) {
-  }
+  constructor(
+    private readonly router: Router,
+    private readonly quizAppService: QuizAppService,
+    private readonly authService: AuthService
+  ) {}
 
   @Input() title = '';
-
   @Input() isMenuCollapsed = true;
+
   @Output() isMenuCollapsedChange = new EventEmitter<void>();
   @Output() collapseMenuChange = new EventEmitter<void>();
 
@@ -34,9 +39,10 @@ export class Topbar {
   }
 
   protected logout(): void {
-    localStorage.removeItem('token');
+    this.authService.logout();
+    this.quizAppService.clearQuizzesCache();
     this.collapseMenu();
-    this.router.navigate(['/home']);
+    this.router.navigateByUrl('/home');
   }
 
   protected readonly localStorage = localStorage;

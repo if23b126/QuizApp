@@ -44,5 +44,10 @@ export class Topbar {
     this.router.navigateByUrl('/home').then(() => console.log('Navigation completed'));
   }
 
+  protected joinGame(): void {
+    this.collapseMenu();
+    this.router.navigateByUrl('/join-game').then(() => console.log('Navigation completed'));
+  }
+
   protected readonly localStorage = localStorage;
 }

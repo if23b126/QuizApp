@@ -1,0 +1,25 @@
+<div class="join-game-card">
+  <div class="join-game-row">
+    <label for="gameCode" class="join-game-label">Game Code</label>
+    <input
+      id="gameCode"
+      type="text"
+      class="join-game-input"
+      placeholder="Enter a number"
+      [(ngModel)]="gameCode"
+    />
+    <button class="join-game-button" type="button" (click)="joinGame()">Join</button>
+  </div>
+
+  <div class="join-game-row" *ngIf="!isLoggedIn">
+    <label for="gameUsername" class="join-game-label">Gamename</label>
+    <input
+      id="gameUsername"
+      type="text"
+      class="join-game-input"
+      placeholder="Enter a gamename"
+      [(ngModel)]="gameUsername"
+    />
+    <div class="join-game-button-spacer"></div>
+  </div>
+</div>

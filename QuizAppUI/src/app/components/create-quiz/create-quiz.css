@@ -1,8 +1,9 @@
 :host {
   display: block;
-  background: radial-gradient(circle at top, #f7ffd7 0%, #eef8c7 45%, #e6f2b0 100%);
-  padding: 16px;
+  min-height: 100vh;
+  padding: 24px;
   box-sizing: border-box;
+  background: #fff;
 }
 
 .create-quiz-shell {
@@ -12,23 +13,22 @@
 }
 
 .create-quiz-card {
-  background: rgba(255, 255, 255, 0.28);
-  border: 2px solid rgba(255, 255, 255, 0.65);
-  border-radius: 28px;
-  box-shadow: 0 18px 40px rgba(86, 108, 20, 0.12);
-  backdrop-filter: blur(6px);
-  padding: 24px;
+  background: #eef3c8;
+  border: 5px solid #d6d6d6;
+  border-radius: 18px;
+  padding: 18px 16px;
+  box-sizing: border-box;
 }
 
 .header-row h1 {
   margin: 0;
   font-size: clamp(1.8rem, 4vw, 3rem);
-  color: #506018;
+  color: #222;
 }
 
 .header-row p {
   margin: 8px 0 0;
-  color: #6c7a35;
+  color: #555;
 }
 
 .quiz-form {
@@ -45,20 +45,24 @@
 
 .section-label,
 .field label {
-  font-weight: 600;
-  color: #465319;
+  font-weight: 400;
+  color: #222;
+  font-size: 1.15rem;
 }
 
 .form-control {
-  border-radius: 14px;
-  border: 1px solid rgba(52, 66, 18, 0.28);
-  padding: 0.8rem 1rem;
-  background: rgba(255, 255, 255, 0.92);
+  width: 100%;
+  height: 40px;
+  border-radius: 3px;
+  border: 1px solid #777;
+  padding: 0 12px;
+  background: #fff;
+  box-sizing: border-box;
 }
 
 .form-control:focus {
-  border-color: #b8d957;
-  box-shadow: 0 0 0 0.2rem rgba(184, 217, 87, 0.25);
+  border-color: #777;
+  box-shadow: none;
 }
 
 .questions-list {
@@ -67,9 +71,9 @@
 }
 
 .question-card {
-  background: rgba(255, 255, 255, 0.42);
-  border: 1px solid rgba(118, 142, 44, 0.18);
-  border-radius: 24px;
+  background: transparent;
+  border: 2px solid #d6d6d6;
+  border-radius: 18px;
   padding: 18px;
 }
 
@@ -84,7 +88,7 @@
 .question-card-header h2 {
   margin: 0;
   font-size: 1.2rem;
-  color: #506018;
+  color: #222;
 }
 
 .icon-button,
@@ -92,9 +96,9 @@
 .cancel-button,
 .save-button {
   border: none;
-  border-radius: 999px;
+  border-radius: 10px;
   font-weight: 600;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
 .icon-button {
@@ -104,9 +108,8 @@
   place-items: center;
   font-size: 1.6rem;
   line-height: 1;
-  color: white;
+  color: #000;
   background: #bfdc57;
-  box-shadow: 0 8px 18px rgba(111, 143, 15, 0.22);
 }
 
 .icon-button.danger {
@@ -117,20 +120,19 @@
   align-self: center;
   padding: 0.9rem 1.4rem;
   background: #bfdc57;
-  color: #fff;
-  box-shadow: 0 10px 20px rgba(111, 143, 15, 0.22);
+  color: #000;
 }
 
 .save-button {
   padding: 0.9rem 1.6rem;
   background: #bfdc57;
-  color: #1e2408;
+  color: #000;
 }
 
 .cancel-button {
   padding: 0.9rem 1.6rem;
-  background: #e6e6e6;
-  color: #222;
+  background: #ddd;
+  color: #333;
 }
 
 .icon-button:hover,
@@ -157,10 +159,10 @@
 
 .image-preview {
   margin-top: 10px;
-  border-radius: 18px;
+  border-radius: 0;
   overflow: hidden;
-  border: 1px solid rgba(118, 142, 44, 0.2);
-  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid #777;
+  background: #fff;
 }
 
 .image-preview img {

@@ -71,6 +71,33 @@
         "security": [{
           "api-key": []
         }]
+      },
+      "put": {
+        "operationId": "updateUser",
+        "tags": ["User"],
+        "description": "update a user",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/User"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User has been updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Response"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/user/login": {

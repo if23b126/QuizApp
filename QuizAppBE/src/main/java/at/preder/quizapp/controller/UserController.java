@@ -29,4 +29,9 @@ public class UserController implements UserApi {
         response = userService.loginUser(user);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
+
+    @Override
+    public ResponseEntity<ResponseDto> updateUser(UserDto userDto) {
+        return null;
+    }
 }

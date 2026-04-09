@@ -40,6 +40,7 @@ public class SpringSecurityConfig {
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(authorize -> {
                 authorize.requestMatchers("/user/**").permitAll();
+                authorize.requestMatchers("/websocket/**").permitAll();
                 authorize.requestMatchers(HttpMethod.GET,"/game").permitAll();
                 authorize.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll();
                 authorize.anyRequest().authenticated();

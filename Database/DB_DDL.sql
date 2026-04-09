@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS quizapp.Question (
     questionID UUID,
     questionText VARCHAR(255),
     fileLocation VARCHAR(512),
+    filetype VARCHAR(255),
     dateCreated TIMESTAMP,
     dateEdited TIMESTAMP,
     PRIMARY KEY (questionID)

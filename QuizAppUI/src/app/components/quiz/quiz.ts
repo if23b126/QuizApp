@@ -31,6 +31,16 @@ export class Quiz implements OnInit {
   }
 
   protected startHosting(): void {
+    this.router.navigateByUrl('/game-play',
+      {
+        state: {
+          gameCode: Math.floor(Math.random() * 10000) + 1,
+          gameHost: true,
+          gameId: this.quiz?.gameId,
+          user: 'host'
+        }
+      }).then(() => console.log('Navigation completed'));
+
     if (!this.quiz) {
       return;
     }

@@ -1,0 +1,77 @@
+@if(question) {
+  <div class="game-play-container">
+    <div class="game-play-card">
+      @if (showNextButton) {
+        <button (click)="startGame()" class="start-button">Next Question</button>
+      }
+      @if (answerResult !== null) {
+        <div class="result-banner" [ngClass]="answerResult ? 'correct' : 'incorrect'">
+          {{ answerResult ? 'Correct!' : 'Incorrect' }}
+        </div>
+      }
+
+      @if (isAnswered) {
+        <div class="loading-content">
+          <div class="spinner"></div>
+          <p>Waiting for the result...</p>
+        </div>
+      }
+      @else {
+        <div class="logo-box">
+          <img class="logo-text" [src]="question.image" [alt]="question.question" />
+        </div>
+
+        <div class="question-title">
+          {{ question.question }}
+        </div>
+
+        <div class="answers-container">
+          <div class="answer-card red" [ngClass]="{'disabled': gameHost || isAnswered}" (click)="submitAnswer(question.correctAnswer.answerID)">
+            <div class="answer-content">
+              <svg class="symbol" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="10" />
+              </svg>
+              <span class="answer-text">{{ question.correctAnswer.answer }}</span>
+            </div>
+          </div>
+          <div class="answer-card blue" [ngClass]="{'disabled': gameHost || isAnswered}" (click)="submitAnswer(question.wrongAnswer1.answerID)">
+            <div class="answer-content">
+              <svg class="symbol" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L1 21h22L12 2z" />
+              </svg>
+              <span class="answer-text">{{ question.wrongAnswer1.answer }}</span>
+            </div>
+          </div>
+          <div class="answer-card orange" [ngClass]="{'disabled': gameHost || isAnswered}" (click)="submitAnswer(question.wrongAnswer2.answerID)">
+            <div class="answer-content">
+              <svg class="symbol" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="3" width="18" height="18" />
+              </svg>
+              <span class="answer-text">{{ question.wrongAnswer2.answer }}</span>
+            </div>
+          </div>
+          <div class="answer-card green" [ngClass]="{'disabled': gameHost || isAnswered}" (click)="submitAnswer(question.wrongAnswer3.answerID)">
+            <div class="answer-content">
+              <svg class="symbol" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+              </svg>
+              <span class="answer-text">{{ question.wrongAnswer3.answer }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+} @else {
+  <div class="game-play-container">
+    <div class="game-play-card">
+      <div class="loading-content">
+        <div class="spinner"></div>
+        <p>Waiting for the game to start...</p>
+        @if (gameHost) {
+          <button (click)="startGame()" class="start-button">Start Game</button>
+        }
+      </div>
+    </div>
+  </div>
+}

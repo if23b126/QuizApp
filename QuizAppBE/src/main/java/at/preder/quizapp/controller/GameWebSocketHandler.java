@@ -1,9 +1,9 @@
 package at.preder.quizapp.controller;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import tools.jackson.core.JacksonException;
+import at.preder.quizapp.model.QuestionRequestBodyDto;
+import at.preder.quizapp.service.GameService;
+import lombok.RequiredArgsConstructor;
 import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.json.JsonMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Component;
@@ -12,26 +12,44 @@ import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
 
-import javax.management.Notification;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 @Component
 @Slf4j
+@RequiredArgsConstructor
 public class GameWebSocketHandler extends TextWebSocketHandler {
+    private final GameService gameService;
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final List<WebSocketSession> sessions = new CopyOnWriteArrayList<>();
-    public static final Map<String, WebSocketSession> currentActiveSessions = new ConcurrentHashMap<>();
+    protected static final Map<String, WebSocketSession> currentActiveSessions = new ConcurrentHashMap<>();
+    protected static final Map<String, List<WebSocketSession>> gameSessions = new ConcurrentHashMap<>();
+    private static final Map<String, UUID> gameCodeToIdMap = new ConcurrentHashMap<>();
 
     @Override
     public void afterConnectionEstablished(@NonNull WebSocketSession session) throws Exception {
         sessions.add(session);
         //You can get the current users email id using this attributes static property
-        String user = session.getAttributes().get("user").toString();
-        currentActiveSessions.put(user, session);
+        Object userObj = session.getAttributes().get("user");
+        String user = userObj != null ? userObj.toString() : "unknown";
+        Object gameCodeObj = session.getAttributes().get("gameCode");
+        String gameCode = gameCodeObj != null ? gameCodeObj.toString() : "unknown";
+
+        session.getAttributes().put("currentQuestion", 0);
+
+        log.info("New connection established: sessionID: {}, user: {}, gameCode: {}", session.getId(), user, gameCode);
+
+        if (!user.equals("unknown")) {
+            currentActiveSessions.put(user, session);
+        }
+
+        if (!gameCode.equals("unknown")) {
+            gameSessions.computeIfAbsent(gameCode, k -> new CopyOnWriteArrayList<>()).add(session);
+        }
         // you can write the logic if you want to perform any operation over here
     }
 
@@ -39,11 +57,106 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
     public void afterConnectionClosed(@NonNull WebSocketSession session, @NonNull CloseStatus status) {
         sessions.remove(session);
         // you can write the logic if you want to perform any cleaning operation over here
-        String user = session.getAttributes().get("user").toString();
-        currentActiveSessions.remove(user);
+        Object userObj = session.getAttributes().get("user");
+        String user = userObj != null ? userObj.toString() : "unknown";
+        if (!"unknown".equals(user)) {
+            currentActiveSessions.remove(user);
+        }
+
+        Object gameCodeObj = session.getAttributes().get("gameCode");
+        if (gameCodeObj != null) {
+            String gameCode = gameCodeObj.toString();
+            List<WebSocketSession> group = gameSessions.get(gameCode);
+            if (group != null) {
+                group.remove(session);
+                if (group.isEmpty()) {
+                    gameSessions.remove(gameCode);
+                    gameCodeToIdMap.remove(gameCode);
+                }
+            }
+        }
     }
 
-    public void sendNotificationToSpecificClient(String email, Notification notification) throws JsonProcessingException {
+    @Override
+    protected void handleTextMessage(@NonNull WebSocketSession session, @NonNull TextMessage message) throws Exception {
+        String payload = message.getPayload();
+        log.info("Received message: {}", payload);
+
+        Object gameCodeObj = session.getAttributes().get("gameCode");
+        if (gameCodeObj == null) return;
+        String gameCode = gameCodeObj.toString();
+
+        if ("START".equalsIgnoreCase(payload.split(";")[0])) {
+            int currentQuestion = (int) session.getAttributes().getOrDefault("currentQuestion", 0);
+            session.getAttributes().put("currentQuestion", currentQuestion + 1);
+
+            UUID gameId = UUID.fromString(payload.split(";")[1]);
+            gameCodeToIdMap.put(gameCode, gameId);
+            List<QuestionRequestBodyDto> questions = gameService.getQuestionsForGame(gameId);
+            if (currentQuestion < questions.size()) {
+                // Broadcast the question
+                broadcastToGame(gameCode, questions.get(currentQuestion));
+            } else {
+                log.info("No more questions for gameCode: {}", gameCode);
+                // Optionally send a "Game Over" message
+            }
+        } else {
+            // Assume it's an answer assessment
+            try {
+                Map<String, Object> map = objectMapper.readValue(payload, Map.class);
+                if (map.containsKey("answerID")) {
+                    String answerId = map.get("answerID").toString();
+                    UUID gameId = gameCodeToIdMap.get(gameCode);
+                    if (gameId == null) {
+                        log.warn("Answer received but gameId not found for gameCode: {}", gameCode);
+                        return;
+                    }
+                    // In a real game we would have the question and check if answerId is correct
+                    // For now, let's just find the answer in the DB to see if it's correct
+                    List<QuestionRequestBodyDto> questions = gameService.getQuestionsForGame(gameId);
+                    boolean isCorrect = false;
+                    for (QuestionRequestBodyDto q : questions) {
+                        if (q.getCorrectAnswer().getAnswerID().toString().equals(answerId)) {
+                            isCorrect = true;
+                            break;
+                        }
+                    }
+                    session.sendMessage(new TextMessage(String.valueOf(isCorrect)));
+                }
+            } catch (Exception e) {
+                log.error("Error processing message", e);
+            }
+        }
+    }
+
+    private void broadcastToGame(String gameCode, Object message) {
+        List<WebSocketSession> group = gameSessions.get(gameCode);
+        log.info("Broadcasting message to gameCode: {}. Group size: {}", gameCode, group != null ? group.size() : 0);
+        if (group != null) {
+            try {
+                String json = objectMapper.writeValueAsString(message);
+                TextMessage textMessage = new TextMessage(json);
+                for (WebSocketSession s : group) {
+                    if (s.isOpen()) {
+                        try {
+                            s.sendMessage(textMessage);
+                            log.info("Message sent to session: {}", s.getId());
+                        } catch (IOException e) {
+                            log.error("Error sending message to session: {}", s.getId(), e);
+                        }
+                    } else {
+                        log.warn("Session {} is closed, not sending message", s.getId());
+                    }
+                }
+            } catch (Exception e) {
+                log.error("Error broadcasting message to group: {}", gameCode, e);
+            }
+        } else {
+            log.warn("No group found for gameCode: {} in gameSessions", gameCode);
+        }
+    }
+
+    public void sendNotificationToSpecificClient(String email, QuestionRequestBodyDto notification) {
         // Retrieve the active session for the given user
         WebSocketSession session = currentActiveSessions.get(email);
 
@@ -52,7 +165,7 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
                 TextMessage notificationText = new TextMessage(objectMapper.writeValueAsString(notification));
                 session.sendMessage(notificationText);
             } catch (IOException e) {
-                e.printStackTrace(); // Consider logging this properly
+                log.error("Error sending notification to client: {}", e.getMessage());
             }
         }
     }

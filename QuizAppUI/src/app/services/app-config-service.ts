@@ -19,4 +19,8 @@ export class AppConfigService {
   get apiUrl(): string {
     return this.config.apiUrl;
   }
+
+  get websocketUrl(): string {
+    return this.config.websocketUrl;
+  }
 }

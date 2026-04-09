@@ -1,11 +1,9 @@
 package at.preder.quizapp.config;
 
 import at.preder.quizapp.controller.GameWebSocketHandler;
-import at.preder.quizapp.utils.JwtTokenProvider;
-import io.micrometer.common.util.StringUtils;
-import jakarta.annotation.Nullable;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.jspecify.annotations.NonNull;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.server.ServerHttpRequest;
 import org.springframework.http.server.ServerHttpResponse;
@@ -20,35 +18,34 @@ import java.util.Map;
 @Configuration
 @EnableWebSocket
 @Slf4j
+@RequiredArgsConstructor()
 public class WebSocketConfig implements WebSocketConfigurer {
 
-    @Autowired
-    private JwtTokenProvider jwtTokenProvider;
-    @Autowired
-    private GameWebSocketHandler gameWebSocketHandler;
+    private final GameWebSocketHandler gameWebSocketHandler;
 
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
-        registry.addHandler(gameWebSocketHandler, "/websocket/{token}").addInterceptors(new HttpSessionHandshakeInterceptor() {
-            @Override
-            public void afterHandshake(ServerHttpRequest request, ServerHttpResponse response, WebSocketHandler webSocketHandler, @Nullable Exception ex) {
-                super.afterHandshake(request, response, webSocketHandler, ex);
-            }
+        registry.addHandler(gameWebSocketHandler, "/websocket/{gameCode}/{user}").addInterceptors(new HttpSessionHandshakeInterceptor() {
 
             @Override
-            public boolean beforeHandshake(ServerHttpRequest request, ServerHttpResponse response, WebSocketHandler webSocketHandler, Map<String, Object> attributes) throws Exception {
+            public boolean beforeHandshake(@NonNull ServerHttpRequest request,
+                                           @NonNull ServerHttpResponse response,
+                                           @NonNull WebSocketHandler webSocketHandler,
+                                           @NonNull Map<String, Object> attributes) throws Exception {
                 boolean b = super.beforeHandshake(request, response, webSocketHandler, attributes);
-                // Extract the bearer token from the websocket URL
-                String bearerToken = request.getURI().getPath().split("/")[2];
-                String email = jwtTokenProvider.getUsername(bearerToken);
-                if (StringUtils.isNotEmpty(email)) {
-                    // adding a new attribute email as the reference for the current users session associated with the users email id
-                    attributes.put("user", email);
-                    return b;
-                } else {
-                    log.info("Invalid token for the websocket connection");
-                    return false;
+                // Extract the game code from the websocket URL: /websocket/{gameCode}
+                String path = request.getURI().getPath();
+                String[] pathSegments = path.split("/");
+                String gameCode = "unknown";
+                String user = "unknown";
+                if (pathSegments.length >= 4) {
+                    gameCode = pathSegments[2];
+                    user = pathSegments[3];
                 }
+                log.info("Handshake request for path: {}. Extracted gameCode: {}", path, gameCode);
+                attributes.put("gameCode", gameCode);
+                attributes.put("user", user);
+                return b;
             }
         }).setAllowedOrigins("*");
     }

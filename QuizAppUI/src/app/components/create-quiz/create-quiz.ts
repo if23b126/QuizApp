@@ -85,6 +85,7 @@ export class CreateQuiz {
     let request: GameRequestBody = {
       title: <string>quizData.title,
       publicGame: <boolean>quizData.publicGame,
+      gameId: null,
       question: quizData.question.map((question: any) => {
         return {
           question: <string>question.question,

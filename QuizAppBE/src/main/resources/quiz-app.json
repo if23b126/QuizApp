@@ -476,6 +476,10 @@
           "publicGame": {
             "type": "boolean"
           },
+          "gameId": {
+            "type": "string",
+            "format": "uuid"
+          },
           "question": {
           "type": "array",
           "items": {

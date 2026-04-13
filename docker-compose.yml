@@ -19,6 +19,30 @@ services:
       start_period: 80s
     #restart:
      # unless-stopped
+  quizapp-be:
+    container_name: quizapp_backend
+    image: chreder/quizapp-be:latest
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgresql:5432/postgres
+      - SPRING_DATASOURCE_USERNAME=${POSTGRES_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD}
+      - APP_JWT-SECRET=daf66e01593f61a15b857cf433aae03a005812b31234e149036bcc8dee755dac
+      - APP_JWT_EXPIRATION_MILLISECONDS=3600000
+  quizapp-ui:
+    container_name: quizapp_ui
+    image: chreder/quizapp-ui:latest
+    ports:
+      - "80:80"
+    environment:
+      - API_URL=/api
+      - WEBSOCKET_URL=
+    depends_on:
+      - quizapp-be
 volumes:
   postgres_data:
     driver: local

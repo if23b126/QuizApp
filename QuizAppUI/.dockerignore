@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.gitignore
+README.md
+Dockerfile
+nginx.conf
+.editorconfig
+.vscode
+!nginx.conf
+!entrypoint.sh
+!Dockerfile

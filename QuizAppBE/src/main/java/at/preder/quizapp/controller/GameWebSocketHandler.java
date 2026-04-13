@@ -1,5 +1,6 @@
 package at.preder.quizapp.controller;
 
+import at.preder.quizapp.model.AnswerDto;
 import at.preder.quizapp.model.QuestionRequestBodyDto;
 import at.preder.quizapp.service.GameService;
 import lombok.RequiredArgsConstructor;
@@ -13,11 +14,14 @@ import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ThreadLocalRandom;
 
 @Component
 @Slf4j
@@ -95,7 +99,18 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
             List<QuestionRequestBodyDto> questions = gameService.getQuestionsForGame(gameId);
             if (currentQuestion < questions.size()) {
                 // Broadcast the question
-                broadcastToGame(gameCode, questions.get(currentQuestion));
+                QuestionRequestBodyDto question = questions.get(currentQuestion);
+                List<AnswerDto> answers = new ArrayList<>();
+                answers.add(question.getCorrectAnswer());
+                answers.add(question.getWrongAnswer1());
+                answers.add(question.getWrongAnswer2());
+                answers.add(question.getWrongAnswer3());
+                Collections.shuffle(answers);
+                question.setCorrectAnswer(answers.get(0));
+                question.setWrongAnswer1(answers.get(1));
+                question.setWrongAnswer2(answers.get(2));
+                question.setWrongAnswer3(answers.get(3));
+                broadcastToGame(gameCode, question);
             } else {
                 log.info("No more questions for gameCode: {}", gameCode);
                 // Optionally send a "Game Over" message

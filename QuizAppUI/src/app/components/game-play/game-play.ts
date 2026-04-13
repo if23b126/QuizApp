@@ -11,7 +11,7 @@ import {GameService} from '../../services/game-service';
   styleUrl: './game-play.css',
 })
 export class GamePlay implements OnInit, OnDestroy {
-  private readonly gameCode: number = history.state?.gameCode;
+  protected readonly gameCode: number = history.state?.gameCode;
   protected readonly gameHost: boolean = history.state?.gameHost;
   protected readonly gameId: string = history.state?.gameId;
   protected readonly user: string = history.state?.user;
